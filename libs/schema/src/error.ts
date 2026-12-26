@@ -14,12 +14,24 @@ export interface SchemaValidationErrorCause<
 
 export class SchemaValidationError<
   TCause extends SchemaValidationErrorCause,
-> extends BaseError<SchemaValidationErrorCode, TCause, null> {
+> extends BaseError<
+  SchemaValidationErrorCode,
+  TCause,
+  Pick<StandardSchemaV1.Props, "vendor">
+> {
   readonly code = SCHEMA_VALIDATION_ERROR_CODE;
   readonly issues: readonly StandardSchemaV1.Issue[];
 
-  constructor({ message, cause }: { message: string; cause: TCause }) {
-    super({ message, cause, meta: null });
+  constructor({
+    message,
+    cause,
+    vendor,
+  }: {
+    message: string;
+    cause: TCause;
+    vendor: string;
+  }) {
+    super({ message, cause, meta: { vendor } });
     this.name = "SchemaValidationError";
     this.issues = cause.issues;
   }
