@@ -11,10 +11,7 @@ export async function schemaValidate<TSchema extends StandardSchemaV1>({
 }: {
   schema: TSchema;
   input: StandardSchemaV1.InferInput<TSchema>;
-}): AsyncResult<
-  StandardSchemaV1.InferOutput<TSchema>,
-  SchemaValidationError<StandardSchemaV1.FailureResult>
-> {
+}): AsyncResult<StandardSchemaV1.InferOutput<TSchema>, SchemaValidationError> {
   let result = schema["~standard"].validate(input);
   if (result instanceof Promise) {
     result = await result;
