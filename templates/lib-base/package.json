@@ -1,0 +1,26 @@
+{
+  "name": "@little-nebulae/lib-base",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "scripts": {
+    "try": "oxnode ./src/try.ts"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "catalog:",
+    "@little-nebulae/tsdown-config": "workspace:*",
+    "@little-nebulae/typescript-config": "workspace:*",
+    "@oxc-node/cli": "catalog:",
+    "@types/node": "catalog:",
+    "publint": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  }
+}
