@@ -1,6 +1,7 @@
 import { assert, describe, expect, test } from "vitest";
 import { z } from "zod";
 
+import { SchemaValidationError } from "@/error";
 import { schemaValidate } from "@/validate";
 
 describe("schemaValidate function should work with Zod schemas", async () => {
@@ -12,5 +13,15 @@ describe("schemaValidate function should work with Zod schemas", async () => {
 
     assert(result.success);
     expect(result.data).toStrictEqual(input);
+  });
+
+  test("when the input is invalid", async () => {
+    const schema = z.string().nonempty();
+    const input = "";
+
+    const result = await schemaValidate({ schema, input });
+
+    assert(!result.success);
+    expect(result.error).toBeInstanceOf(SchemaValidationError);
   });
 });
