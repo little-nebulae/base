@@ -14,7 +14,8 @@
     "try": "oxnode ./src/try.ts"
   },
   "dependencies": {
-    "bingo": "catalog:"
+    "bingo": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
