@@ -7,16 +7,9 @@ import { formatIssues } from "@/format-issues";
 export const SCHEMA_VALIDATION_ERROR_CODE = "SCHEMA_VALIDATION_ERROR";
 export type SchemaValidationErrorCode = typeof SCHEMA_VALIDATION_ERROR_CODE;
 
-export interface SchemaValidationErrorCause<
-  TIssues extends readonly StandardSchemaV1.Issue[] =
-    readonly StandardSchemaV1.Issue[],
->
-  extends StandardSchemaV1.FailureResult {
-  readonly issues: TIssues;
-}
-
 export class SchemaValidationError<
-  TCause extends SchemaValidationErrorCause = StandardSchemaV1.FailureResult,
+  TCause extends StandardSchemaV1.FailureResult =
+    StandardSchemaV1.FailureResult,
 > extends BaseError<
   SchemaValidationErrorCode,
   TCause,
