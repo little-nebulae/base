@@ -8,10 +8,10 @@ export const SCHEMA_VALIDATION_ERROR_CODE = "SCHEMA_VALIDATION_ERROR";
 export type SchemaValidationErrorCode = typeof SCHEMA_VALIDATION_ERROR_CODE;
 
 export interface SchemaValidationErrorCause<
-  T extends readonly StandardSchemaV1.Issue[] =
+  TIssues extends readonly StandardSchemaV1.Issue[] =
     readonly StandardSchemaV1.Issue[],
 > extends Error {
-  readonly issues: T;
+  readonly issues: TIssues;
 }
 
 export class SchemaValidationError extends BaseError<
