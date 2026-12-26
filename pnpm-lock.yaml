@@ -305,6 +305,9 @@ importers:
       '@little-nebulae/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript
+      '@little-nebulae/vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest
       publint:
         specifier: 'catalog:'
         version: 0.3.25
@@ -314,6 +317,9 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(vite@8.4.6)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
