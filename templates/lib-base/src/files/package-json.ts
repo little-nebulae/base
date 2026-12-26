@@ -1,5 +1,7 @@
 import type { PackageJson } from "type-fest";
 
+import { TYPESCRIPT_CONFIG_PACKAGE_NAME } from "@/constants";
+
 export function createPackageJson({ name }: { name: string }) {
   const packageJson = {
     name,
@@ -23,7 +25,7 @@ export function createPackageJson({ name }: { name: string }) {
     devDependencies: {
       "@arethetypeswrong/core": "catalog:",
       "@little-nebulae/tsdown-config": "workspace:*",
-      "@little-nebulae/typescript-config": "workspace:*",
+      [TYPESCRIPT_CONFIG_PACKAGE_NAME]: "workspace:*",
       "@oxc-node/cli": "catalog:",
       "@types/node": "catalog:",
       publint: "catalog:",
