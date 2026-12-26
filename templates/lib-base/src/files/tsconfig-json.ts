@@ -1,6 +1,7 @@
 import type { TsConfigJson } from "type-fest";
 
 import {
+  FILE_NAME_ENUM,
   SOURCE_DIRECTORY_NAME,
   TYPESCRIPT_CONFIG_PACKAGE_NAME,
 } from "@/constants";
@@ -15,11 +16,11 @@ export const tsConfigJson = {
       "@/*": [`./${SOURCE_DIRECTORY_NAME}/*`],
     },
   },
-  include: [sourceIncludeGlob, "tsdown.config.ts"],
+  include: [sourceIncludeGlob, FILE_NAME_ENUM.TSDOWN_CONFIG],
 } satisfies TsConfigJson;
 
 export const tsConfigBuildJson = {
-  extends: "./tsconfig.json",
+  extends: `./${FILE_NAME_ENUM.TS_CONFIG}`,
   compilerOptions: {
     types: [],
   },
