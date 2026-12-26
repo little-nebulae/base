@@ -1,14 +1,27 @@
 import type { TsConfigJson } from "type-fest";
 
-import { TYPESCRIPT_CONFIG_PACKAGE_NAME } from "@/constants";
+import {
+  SOURCE_DIRECTORY_NAME,
+  TYPESCRIPT_CONFIG_PACKAGE_NAME,
+} from "@/constants";
+
+const sourceIncludeGlob = `${SOURCE_DIRECTORY_NAME}/**/*`;
 
 export const tsConfigJson = {
   extends: `${TYPESCRIPT_CONFIG_PACKAGE_NAME}/base.json`,
   compilerOptions: {
     types: ["node"],
     paths: {
-      "@/*": ["./src/*"],
+      "@/*": [`./${SOURCE_DIRECTORY_NAME}/*`],
     },
   },
-  include: ["src/**/*", "tsdown.config.ts"],
+  include: [sourceIncludeGlob, "tsdown.config.ts"],
+} satisfies TsConfigJson;
+
+export const tsConfigBuildJson = {
+  extends: "./tsconfig.json",
+  compilerOptions: {
+    types: [],
+  },
+  include: [sourceIncludeGlob],
 } satisfies TsConfigJson;
