@@ -31,11 +31,9 @@
     "publint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:",
-    "zod": "catalog:"
+    "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@little-nebulae/error": "workspace:*",
-    "zod": "^4.0.0"
+    "@little-nebulae/error": "workspace:*"
   }
 }
