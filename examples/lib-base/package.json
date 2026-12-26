@@ -19,6 +19,8 @@
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/tsdown-config": "workspace:*",
     "@little-nebulae/typescript-config": "workspace:*",
+    "@oxc-node/cli": "catalog:",
+    "@types/node": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"

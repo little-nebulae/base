@@ -1,6 +1,7 @@
 {
   "extends": "@little-nebulae/typescript-config/base.json",
   "compilerOptions": {
+    "types": ["node"],
     "paths": {
       "@/*": ["./src/*"]
     }
