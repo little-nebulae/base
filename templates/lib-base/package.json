@@ -13,6 +13,9 @@
   "scripts": {
     "try": "oxnode ./src/try.ts"
   },
+  "dependencies": {
+    "bingo": "catalog:"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/tsdown-config": "workspace:*",
