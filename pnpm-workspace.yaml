@@ -2,8 +2,10 @@
 disallowWorkspaceCycles: true
 packages:
   - apps/*
+  - examples/*
   - configs/*
   - libs/*
+  - templates/*
 catalog:
   "@arethetypeswrong/core": 0.18.5
   publint: 0.3.25
