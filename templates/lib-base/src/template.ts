@@ -1,7 +1,7 @@
 import { createTemplate } from "bingo";
 import { z } from "zod";
 
-import { FILE_NAME_ENUM } from "@/constants";
+import { FILE_NAME_ENUM, SOURCE_DIRECTORY_NAME } from "@/constants";
 import { createPackageJson } from "@/files/package-json";
 import { tsConfigBuildJson, tsConfigJson } from "@/files/tsconfig-json";
 import { tsdownConfigTs } from "@/files/tsdown-config-ts";
@@ -12,6 +12,7 @@ const template = createTemplate({
   },
   produce: ({ options: { name } }) => ({
     files: {
+      [SOURCE_DIRECTORY_NAME]: {},
       [FILE_NAME_ENUM.PACKAGE_JSON]: JSON.stringify(
         createPackageJson({ name }),
         null,
