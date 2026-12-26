@@ -1,6 +1,9 @@
 {
   "name": "little-nebulae",
   "type": "module",
+  "devDependencies": {
+    "typescript": "catalog:"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",

@@ -198,7 +198,11 @@ catalogs:
 
 importers:
 
-  .: {}
+  .:
+    devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
 
   configs/tsdown:
     devDependencies:
