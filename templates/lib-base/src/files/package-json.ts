@@ -1,6 +1,9 @@
 import type { PackageJson } from "type-fest";
 
-import { TYPESCRIPT_CONFIG_PACKAGE_NAME } from "@/constants";
+import {
+  TSDOWN_CONFIG_PACKAGE_NAME,
+  TYPESCRIPT_CONFIG_PACKAGE_NAME,
+} from "@/constants";
 
 export function createPackageJson({ name }: { name: string }) {
   const packageJson = {
@@ -24,7 +27,7 @@ export function createPackageJson({ name }: { name: string }) {
     },
     devDependencies: {
       "@arethetypeswrong/core": "catalog:",
-      "@little-nebulae/tsdown-config": "workspace:*",
+      [TSDOWN_CONFIG_PACKAGE_NAME]: "workspace:*",
       [TYPESCRIPT_CONFIG_PACKAGE_NAME]: "workspace:*",
       "@oxc-node/cli": "catalog:",
       "@types/node": "catalog:",
