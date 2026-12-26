@@ -16,8 +16,7 @@
     "tag": "latest"
   },
   "scripts": {
-    "build": "tsdown",
-    "type:check": "tsc --noEmit"
+    "build": "tsdown"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
