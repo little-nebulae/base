@@ -28,9 +28,11 @@
     "@little-nebulae/typescript-config": "workspace:*",
     "publint": "catalog:",
     "tsdown": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "zod": "catalog:"
   },
   "peerDependencies": {
-    "@little-nebulae/error": "workspace:*"
+    "@little-nebulae/error": "workspace:*",
+    "zod": "^4.0.0"
   }
 }
