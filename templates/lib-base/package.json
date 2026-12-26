@@ -2,6 +2,7 @@
   "name": "@little-nebulae/lib-base",
   "version": "0.1.0",
   "license": "MIT",
+  "bin": "./dist/index.mjs",
   "files": [
     "dist"
   ],
@@ -11,6 +12,8 @@
     "tag": "latest"
   },
   "scripts": {
+    "start": "node ./dist/index.mjs",
+    "build": "tsdown",
     "try": "oxnode ./src/try.ts"
   },
   "dependencies": {
