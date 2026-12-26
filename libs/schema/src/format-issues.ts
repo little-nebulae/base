@@ -7,7 +7,12 @@ export function formatIssues(
 ): string {
   const lines: string[] = [];
 
-  for (const issue of issues) {
+  // sort by path length
+  const sortedIssues = issues.toSorted(
+    (a, b) => (a.path ?? []).length - (b.path ?? []).length,
+  );
+
+  for (const issue of sortedIssues) {
     lines.push(`✖ ${issue.message}`);
     if (issue.path?.length) {
       lines.push(`  → at ${getDotPath(issue.path)}`);
