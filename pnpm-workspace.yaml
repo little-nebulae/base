@@ -1,5 +1,6 @@
 # Monorepo settings
 disallowWorkspaceCycles: true
+linkWorkspacePackages: true
 packages:
   - apps/*
   - examples/*

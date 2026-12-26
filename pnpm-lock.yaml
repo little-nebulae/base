@@ -271,6 +271,12 @@ importers:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
         version: 0.18.5
+      '@little-nebulae/tsdown-config':
+        specifier: workspace:*
+        version: link:../../configs/tsdown
+      '@little-nebulae/typescript-config':
+        specifier: workspace:*
+        version: link:../../configs/typescript
       publint:
         specifier: 'catalog:'
         version: 0.3.25
