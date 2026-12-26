@@ -184,3 +184,5 @@ settings:
 importers:
 
   .: {}
+
+  configs/typescript: {}
