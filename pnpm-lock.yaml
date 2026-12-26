@@ -257,6 +257,34 @@ importers:
         specifier: 'catalog:'
         version: 7.1.2
 
+  libs/schema:
+    dependencies:
+      '@standard-schema/spec':
+        specifier: 1.1.0
+        version: 1.1.0
+    devDependencies:
+      '@arethetypeswrong/core':
+        specifier: 'catalog:'
+        version: 0.18.5
+      '@little-nebulae/error':
+        specifier: workspace:*
+        version: link:../error
+      '@little-nebulae/tsdown-config':
+        specifier: workspace:*
+        version: link:../../configs/tsdown
+      '@little-nebulae/typescript-config':
+        specifier: workspace:*
+        version: link:../../configs/typescript
+      publint:
+        specifier: 'catalog:'
+        version: 0.3.25
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+
 packages:
 
   '@andrewbranch/untar.js@1.0.4':
@@ -656,6 +684,9 @@ packages:
 
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
   '@turbo/darwin-64@2.11.17':
     resolution: {integrity: sha512-MpAFeWLH3DSXtT/N47Ix8LceqMuFXiPc9PBkRSu7vcx+0rUcQwzWP0SOfhxeceKxcoyT15H4LTxKb8JCwtrE8Q==}
@@ -1275,6 +1306,8 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.1.2': {}
+
+  '@standard-schema/spec@1.1.0': {}
 
   '@turbo/darwin-64@2.11.17':
     optional: true
