@@ -16,7 +16,7 @@ export class SchemaValidationError<
   Pick<StandardSchemaV1.Props, "vendor">
 > {
   readonly code = SCHEMA_VALIDATION_ERROR_CODE;
-  readonly issues: readonly StandardSchemaV1.Issue[];
+  readonly issues: TCause["issues"];
 
   constructor({
     message,
