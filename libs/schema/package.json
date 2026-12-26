@@ -16,7 +16,6 @@
     "tag": "latest"
   },
   "scripts": {
-    "build": "tsdown",
     "test": "vitest run"
   },
   "dependencies": {
