@@ -7,6 +7,10 @@ import { prettifyError } from "zod/v4/core";
 export const SCHEMA_VALIDATION_ERROR_CODE = "SCHEMA_VALIDATION_ERROR";
 export type SchemaValidationErrorCode = typeof SCHEMA_VALIDATION_ERROR_CODE;
 
+export interface SchemaValidationErrorCause extends Error {
+  readonly issues: readonly StandardSchemaV1.Issue[];
+}
+
 export class SchemaValidationError extends BaseError<
   SchemaValidationErrorCode,
   $ZodError,

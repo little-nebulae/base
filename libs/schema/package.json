@@ -16,7 +16,8 @@
     "tag": "latest"
   },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown",
+    "test": "vitest run"
   },
   "dependencies": {
     "@standard-schema/spec": "1.1.0"
