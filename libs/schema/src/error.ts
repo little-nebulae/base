@@ -2,13 +2,15 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { BaseError } from "@little-nebulae/error";
 
+import { formatIssues } from "@/format-issues";
+
 export const SCHEMA_VALIDATION_ERROR_CODE = "SCHEMA_VALIDATION_ERROR";
 export type SchemaValidationErrorCode = typeof SCHEMA_VALIDATION_ERROR_CODE;
 
 export interface SchemaValidationErrorCause<
   TIssues extends readonly StandardSchemaV1.Issue[] =
     readonly StandardSchemaV1.Issue[],
-> extends Error {
+> {
   readonly issues: TIssues;
 }
 
@@ -27,11 +29,15 @@ export class SchemaValidationError<
     cause,
     vendor,
   }: {
-    message: string;
+    message?: string;
     cause: TCause;
     vendor: string;
   }) {
-    super({ message, cause, meta: { vendor } });
+    super({
+      message: message ?? formatIssues(cause.issues),
+      cause,
+      meta: { vendor },
+    });
     this.name = "SchemaValidationError";
     this.issues = cause.issues;
   }
