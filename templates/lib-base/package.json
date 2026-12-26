@@ -24,6 +24,7 @@
     "@types/node": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
+    "type-fest": "catalog:",
     "typescript": "catalog:"
   }
 }
