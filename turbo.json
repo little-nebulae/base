@@ -24,6 +24,10 @@
       ],
       "outputs": ["dist/**"],
       "outputLogs": "errors-only"
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputLogs": "errors-only"
     }
   }
 }
