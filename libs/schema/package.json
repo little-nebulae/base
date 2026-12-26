@@ -24,6 +24,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/error": "workspace:*",
+    "@little-nebulae/result": "workspace:*",
     "@little-nebulae/tsdown-config": "workspace:*",
     "@little-nebulae/typescript-config": "workspace:*",
     "@little-nebulae/vitest-config": "workspace:*",
@@ -35,6 +36,7 @@
   },
   "peerDependencies": {
     "@little-nebulae/error": "workspace:*",
+    "@little-nebulae/result": "workspace:*",
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {

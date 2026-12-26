@@ -323,6 +323,9 @@ importers:
       '@little-nebulae/error':
         specifier: workspace:*
         version: link:../error
+      '@little-nebulae/result':
+        specifier: workspace:*
+        version: link:../result
       '@little-nebulae/tsdown-config':
         specifier: workspace:*
         version: link:../../configs/tsdown
