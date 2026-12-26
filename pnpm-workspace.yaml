@@ -4,6 +4,11 @@ packages:
   - apps/*
   - configs/*
   - libs/*
+catalog:
+  "@arethetypeswrong/core": 0.18.5
+  publint: 0.3.25
+  tsdown: 0.23.12
+  typescript: 7.1.2
 
 # Dependency settings
 savePrefix: ""
@@ -15,3 +20,6 @@ minimumReleaseAgeStrict: true
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 1440
+permissions:
+  tsdown:
+    skills: false
