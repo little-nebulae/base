@@ -6,6 +6,7 @@ packages:
   - examples/*
   - configs/*
   - libs/*
+  - libs-node/*
   - templates/*
 catalog:
   "@arethetypeswrong/core": 0.18.5
