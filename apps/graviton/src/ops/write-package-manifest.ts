@@ -1,0 +1,50 @@
+import type { UnexpectedError } from "@little-nebulae/error";
+import type { AsyncResult } from "@little-nebulae/result";
+import type { PackageJson } from "type-fest";
+
+import { stringifyJsonValue } from "@little-nebulae/json";
+import { nodeWriteFileText } from "@little-nebulae/node-fs";
+import { join } from "node:path";
+
+import { FILE_NAME_ENUM } from "@/constants";
+
+export async function writePackageManifest({
+  dirPath,
+  name,
+}: {
+  dirPath: string;
+  name: string;
+}): AsyncResult<void, UnexpectedError> {
+  const packageManifest = {
+    name,
+    version: "0.1.0",
+    license: "MIT",
+    files: ["dist"],
+    type: "module",
+    sideEffects: false,
+    exports: {
+      ".": "./dist/index.js",
+      [`./${FILE_NAME_ENUM.PACKAGE_MANIFEST}`]: `./${FILE_NAME_ENUM.PACKAGE_MANIFEST}`,
+    },
+    publishConfig: {
+      access: "public",
+      tag: "latest",
+    },
+    scripts: {
+      build: "tsdown",
+    },
+    devDependencies: {
+      "@arethetypeswrong/core": "catalog:",
+      "@little-nebulae/tsdown-config": "workspace:*",
+      "@little-nebulae/typescript-config": "workspace:*",
+      publint: "catalog:",
+      tsdown: "catalog:",
+      typescript: "catalog:",
+    },
+  } satisfies PackageJson;
+
+  const path = join(dirPath, FILE_NAME_ENUM.PACKAGE_MANIFEST);
+  const text = stringifyJsonValue({ value: packageManifest, space: 2 });
+  const writeResult = await nodeWriteFileText({ path, text });
+  return writeResult;
+}
