@@ -1,13 +1,7 @@
-import type {
-  AsyncDetailedResult,
-  ResultDetails,
-} from "@little-nebulae/result";
+import type { AsyncResult } from "@little-nebulae/result";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import {
-  createDetailedFailure,
-  createDetailedSuccess,
-} from "@little-nebulae/result";
+import { createFailure, createSuccess } from "@little-nebulae/result";
 
 import { SchemaValidationError } from "@/errors/validation";
 
@@ -20,31 +14,20 @@ export async function schemaValidate<
 }: {
   schema: TSchema;
   input: TInput;
-}): AsyncDetailedResult<
-  { schema: TSchema; input: TInput },
-  { data: StandardSchemaV1.InferOutput<TSchema>; children: [] },
-  { error: SchemaValidationError; children: [] }
-> {
-  const details = {
-    source: "libs/schema/src/ops/validate.ts",
-    input: { schema, input },
-    children: [],
-  } satisfies ResultDetails<{ schema: TSchema; input: TInput }, []>;
-
+}): AsyncResult<StandardSchemaV1.InferOutput<TSchema>, SchemaValidationError> {
   let result = schema["~standard"].validate(input);
   if (result instanceof Promise) {
     result = await result;
   }
 
   if (result.issues) {
-    return createDetailedFailure({
-      details,
-      error: new SchemaValidationError({
+    return createFailure(
+      new SchemaValidationError({
         cause: result,
         vendor: schema["~standard"].vendor,
       }),
-    });
+    );
   }
 
-  return createDetailedSuccess({ details, data: result.value });
+  return createSuccess(result.value);
 }
