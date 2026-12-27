@@ -4,6 +4,11 @@ import type { AsyncResult, Failure, Result, Success } from "@/types";
 
 export type AnyInputDetails = unknown[];
 
+export interface StartingDetails<TInput extends AnyInputDetails> {
+  source: string;
+  input: TInput;
+}
+
 export type AnyChildrenDetails = (
   | Result<unknown, AnyBaseErrorCore>
   | AsyncResult<unknown, AnyBaseErrorCore>
@@ -18,9 +23,7 @@ interface PerformanceDetails {
 export interface ResultDetails<
   TInput extends AnyInputDetails,
   TChildren extends AnyChildrenDetails,
-> {
-  source: string;
-  input: TInput;
+> extends StartingDetails<TInput> {
   children: TChildren;
   perf?: PerformanceDetails;
 }
