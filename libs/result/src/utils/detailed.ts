@@ -2,14 +2,13 @@ import type { AnyBaseErrorCore } from "@little-nebulae/error";
 
 import type {
   AnyChildrenDetails,
-  AnyInputDetails,
   DetailedFailure,
   DetailedSuccess,
   ResultDetails,
 } from "@/types/detailed";
 
 export function createDetailedSuccess<
-  TInput extends AnyInputDetails,
+  TInput extends unknown,
   T extends {
     data: unknown;
     children: AnyChildrenDetails;
@@ -24,7 +23,7 @@ export function createDetailedSuccess<
   return { success: true, data, details };
 }
 export function createDetailedFailure<
-  TInput extends AnyInputDetails,
+  TInput extends unknown,
   T extends {
     error: AnyBaseErrorCore;
     children: AnyChildrenDetails;

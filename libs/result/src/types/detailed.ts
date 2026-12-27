@@ -2,9 +2,7 @@ import type { AnyBaseErrorCore } from "@little-nebulae/error";
 
 import type { AsyncResult, Failure, Result, Success } from "@/types";
 
-export type AnyInputDetails = unknown[];
-
-export interface StartingDetails<TInput extends AnyInputDetails> {
+export interface StartingDetails<TInput extends unknown> {
   source: string;
   input: TInput;
 }
@@ -21,7 +19,7 @@ interface PerformanceDetails {
 }
 
 export interface ResultDetails<
-  TInput extends AnyInputDetails,
+  TInput extends unknown,
   TChildren extends AnyChildrenDetails,
 > extends StartingDetails<TInput> {
   children: TChildren;
@@ -29,7 +27,7 @@ export interface ResultDetails<
 }
 
 export interface DetailedSuccess<
-  TInput extends AnyInputDetails,
+  TInput extends unknown,
   T extends {
     data: unknown;
     children: AnyChildrenDetails;
@@ -39,7 +37,7 @@ export interface DetailedSuccess<
 }
 
 export interface DetailedFailure<
-  TInput extends AnyInputDetails,
+  TInput extends unknown,
   T extends {
     error: AnyBaseErrorCore;
     children: AnyChildrenDetails;
@@ -49,7 +47,7 @@ export interface DetailedFailure<
 }
 
 export type DetailedResult<
-  TInput extends AnyInputDetails,
+  TInput extends unknown,
   TSuccess extends {
     data: unknown;
     children: AnyChildrenDetails;
@@ -61,7 +59,7 @@ export type DetailedResult<
 > = DetailedSuccess<TInput, TSuccess> | DetailedFailure<TInput, TFailure>;
 
 export type AsyncDetailedResult<
-  TInput extends AnyInputDetails,
+  TInput extends unknown,
   TSuccess extends {
     data: unknown;
     children: AnyChildrenDetails;
