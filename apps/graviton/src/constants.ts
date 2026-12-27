@@ -5,6 +5,10 @@ export const PACKAGE_NAME_ENUM = {
   },
 } as const;
 
+export const DIR_NAME_ENUM = {
+  SRC: "src",
+};
+
 export const FILE_NAME_ENUM = {
   PACKAGE_MANIFEST: "package.json",
   TYPESCRIPT_CONFIG: "tsconfig.json",
