@@ -2,9 +2,9 @@ import type { AnyBaseErrorCore } from "@little-nebulae/error";
 
 import type { AsyncResult, Failure, Result, Success } from "@/types";
 
-type AnyInputDetails = unknown[];
+export type AnyInputDetails = unknown[];
 
-type AnyChildrenDetails = (
+export type AnyChildrenDetails = (
   | Result<unknown, AnyBaseErrorCore>
   | AsyncResult<unknown, AnyBaseErrorCore>
 )[];
