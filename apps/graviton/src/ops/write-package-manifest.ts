@@ -6,7 +6,7 @@ import { stringifyJsonValue } from "@little-nebulae/json";
 import { nodeWriteFileText } from "@little-nebulae/node-fs";
 import { join } from "node:path";
 
-import { FILE_NAME_ENUM } from "@/constants";
+import { FILE_NAME_ENUM, PACKAGE_NAME_ENUM } from "@/constants";
 
 export async function writePackageManifest({
   dirPath,
@@ -35,8 +35,8 @@ export async function writePackageManifest({
     },
     devDependencies: {
       "@arethetypeswrong/core": "catalog:",
-      "@little-nebulae/tsdown-config": "workspace:*",
-      "@little-nebulae/typescript-config": "workspace:*",
+      [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TSDOWN_CONFIG]: "workspace:*",
+      [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TYPESCRIPT_CONFIG]: "workspace:*",
       publint: "catalog:",
       tsdown: "catalog:",
       typescript: "catalog:",

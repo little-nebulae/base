@@ -4,11 +4,11 @@ import { stringifyJsonValue } from "@little-nebulae/json";
 import { nodeWriteFileText } from "@little-nebulae/node-fs";
 import { join } from "node:path";
 
-import { FILE_NAME_ENUM } from "@/constants";
+import { FILE_NAME_ENUM, PACKAGE_NAME_ENUM } from "@/constants";
 
 export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
   const typescriptConfig = {
-    extends: "@little-nebulae/typescript-config/base.json",
+    extends: `${PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TYPESCRIPT_CONFIG}/base.json`,
     compilerOptions: {
       paths: {
         "@/*": ["./src/*"],
