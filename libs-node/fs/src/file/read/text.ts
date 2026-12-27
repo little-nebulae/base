@@ -21,18 +21,20 @@ import { basename } from "node:path";
 
 import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/constants";
 
-export async function nodeReadFileText(
-  path: string,
-): AsyncDetailedResult<
-  [string],
+export async function nodeReadFileText({
+  path,
+}: {
+  path: string;
+}): AsyncDetailedResult<
+  { path: string },
   { data: string; children: [] },
   { error: NodeSystemError<"NO_ENTRY"> | UnexpectedError; children: [] }
 > {
   const details = {
     source: "libs-node/fs/src/file/read/text.ts",
-    input: [path],
+    input: { path },
     children: [],
-  } satisfies ResultDetails<[string], []>;
+  } satisfies ResultDetails<{ path: string }, []>;
 
   try {
     const text = await readFile(path, {
