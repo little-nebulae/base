@@ -6,8 +6,8 @@ export const UNEXPECTED_ERROR_CODE = "UNEXPECTED_ERROR";
 export type UnexpectedErrorCode = typeof UNEXPECTED_ERROR_CODE;
 
 export class UnexpectedError<
-  TCause,
-  TMeta extends BaseErrorMeta,
+  TCause = unknown,
+  TMeta extends BaseErrorMeta = null,
 > extends BaseError<UnexpectedErrorCode, TCause, TMeta> {
   readonly code = UNEXPECTED_ERROR_CODE;
 
