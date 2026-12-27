@@ -1,0 +1,32 @@
+{
+  "name": "@little-nebulae/graviton",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "dependencies": {
+    "@little-nebulae/error": "workspace:*",
+    "@little-nebulae/json": "workspace:*",
+    "@little-nebulae/node-error": "workspace:*",
+    "@little-nebulae/node-fs": "workspace:*",
+    "@little-nebulae/result": "workspace:*",
+    "@little-nebulae/schema": "workspace:*",
+    "@little-nebulae/yaml": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@little-nebulae/tsdown-config": "workspace:*",
+    "@little-nebulae/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "publint": "catalog:",
+    "tsdown": "catalog:",
+    "type-fest": "catalog:",
+    "typescript": "catalog:"
+  }
+}
