@@ -1,4 +1,7 @@
-import type { AsyncResult } from "@little-nebulae/result";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+} from "@little-nebulae/result";
 
 import {
   composeErrorMessage,
@@ -9,7 +12,10 @@ import {
   isNodeErrnoException,
   NodeSystemError,
 } from "@little-nebulae/node-error";
-import { createFailure, createSuccess } from "@little-nebulae/result";
+import {
+  createDetailedFailure,
+  createDetailedSuccess,
+} from "@little-nebulae/result";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 
@@ -17,18 +23,29 @@ import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/constants";
 
 export async function nodeReadFileText(
   path: string,
-): AsyncResult<string, NodeSystemError<"NO_ENTRY"> | UnexpectedError> {
+): AsyncDetailedResult<
+  [string],
+  { data: string; children: [] },
+  { error: NodeSystemError<"NO_ENTRY"> | UnexpectedError; children: [] }
+> {
+  const details = {
+    source: "libs-node/fs/src/file/read/text.ts",
+    input: [path],
+    children: [],
+  } satisfies ResultDetails<[string], []>;
+
   try {
     const text = await readFile(path, {
       encoding: NODE_FS_DEFAULT_CHARACTER_ENCODING,
     });
-    return createSuccess(text);
+    return createDetailedSuccess({ details, data: text });
   } catch (error) {
     const operation = `read file's text at ${path}`;
     if (isError(error) && isNodeErrnoException(error)) {
       if (NodeSystemError.isCause("NO_ENTRY", error)) {
-        return createFailure(
-          new NodeSystemError({
+        return createDetailedFailure({
+          details,
+          error: new NodeSystemError({
             message: composeErrorMessage({
               operation,
               reason: `the file ${basename(path)} or a directory component in ${path} does not exist or is a dangling symbolic link`,
@@ -37,15 +54,16 @@ export async function nodeReadFileText(
             cause: error,
             meta: null,
           }),
-        );
+        });
       }
     }
-    return createFailure(
-      new UnexpectedError({
+    return createDetailedFailure({
+      details,
+      error: new UnexpectedError({
         message: composeErrorMessage({ operation }),
         cause: error,
         meta: null,
       }),
-    );
+    });
   }
 }
