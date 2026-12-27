@@ -2,7 +2,7 @@ import type { UnexpectedError } from "@little-nebulae/error";
 import type { AsyncResult } from "@little-nebulae/result";
 import type { PackageJson } from "type-fest";
 
-import { stringifyJsonValue } from "@little-nebulae/json";
+import { jsonStringifyLosslessly } from "@little-nebulae/json";
 import { nodeWriteFileText } from "@little-nebulae/node-fs";
 import { join } from "node:path";
 
@@ -44,7 +44,7 @@ export async function writePackageManifest({
   } satisfies PackageJson;
 
   const path = join(dirPath, FILE_NAME_ENUM.PACKAGE_MANIFEST);
-  const text = stringifyJsonValue({
+  const text = jsonStringifyLosslessly({
     value: packageManifest,
     space: JSON_SPACE,
   });

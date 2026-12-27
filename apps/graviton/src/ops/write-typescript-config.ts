@@ -1,6 +1,6 @@
 import type { TsConfigJson } from "type-fest";
 
-import { stringifyJsonValue } from "@little-nebulae/json";
+import { jsonStringifyLosslessly } from "@little-nebulae/json";
 import { nodeWriteFileText } from "@little-nebulae/node-fs";
 import { join } from "node:path";
 
@@ -23,7 +23,7 @@ export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
   } satisfies TsConfigJson;
 
   const path = join(dirPath, FILE_NAME_ENUM.TYPESCRIPT_CONFIG);
-  const text = stringifyJsonValue({
+  const text = jsonStringifyLosslessly({
     value: typescriptConfig,
     space: JSON_SPACE,
   });
