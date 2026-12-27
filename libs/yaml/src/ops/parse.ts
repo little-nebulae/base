@@ -1,11 +1,14 @@
-import type { Result } from "@little-nebulae/result";
+import type { DetailedResult, ResultDetails } from "@little-nebulae/result";
 
 import {
   composeErrorMessage,
   isError,
   UnexpectedError,
 } from "@little-nebulae/error";
-import { createFailure, createSuccess } from "@little-nebulae/result";
+import {
+  createDetailedFailure,
+  createDetailedSuccess,
+} from "@little-nebulae/result";
 import { parse } from "yaml";
 
 import type {
@@ -29,22 +32,36 @@ interface YamlParseParams
 export function yamlParse({
   source,
   ...options
-}: YamlParseParams): Result<unknown, YamlParseError | UnexpectedError> {
+}: YamlParseParams): DetailedResult<
+  [YamlParseParams],
+  { data: unknown; children: [] },
+  { error: YamlParseError | UnexpectedError; children: [] }
+> {
+  const details = {
+    source: "libs/yaml/src/ops/parse.ts",
+    input: [{ source, ...options }],
+    children: [],
+  } satisfies ResultDetails<[YamlParseParams], []>;
+
   try {
-    const value = parse(source, options) as unknown;
-    return createSuccess(value);
+    const data = parse(source, options) as unknown;
+    return createDetailedSuccess({ details, data });
   } catch (cause) {
     if (isError(cause) && YamlParseError.isCause(cause)) {
-      return createFailure(new YamlParseError({ cause, meta: null }));
+      return createDetailedFailure({
+        details,
+        error: new YamlParseError({ cause, meta: null }),
+      });
     }
-    return createFailure(
-      new UnexpectedError({
+    return createDetailedFailure({
+      details,
+      error: new UnexpectedError({
         message: composeErrorMessage({
           operation: "parse source text as YAML",
         }),
         cause,
         meta: null,
       }),
-    );
+    });
   }
 }
