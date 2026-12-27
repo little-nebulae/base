@@ -1,6 +1,6 @@
 import type { JsonValue } from "type-fest";
 
-export function stringifyJsonValue({
+export function jsonStringifyLosslessly({
   value,
   space = 2,
 }: {
