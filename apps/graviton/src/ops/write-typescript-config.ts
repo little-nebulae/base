@@ -14,7 +14,7 @@ export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
         "@/*": ["./src/*"],
       },
     },
-    include: ["src/**/*", "tsdown.config.ts"],
+    include: ["src/**/*", FILE_NAME_ENUM.TSDOWN_CONFIG],
   } satisfies TsConfigJson;
 
   const path = join(dirPath, FILE_NAME_ENUM.TYPESCRIPT_CONFIG);
