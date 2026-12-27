@@ -33,15 +33,15 @@ export function yamlParse({
   source,
   ...options
 }: YamlParseParams): DetailedResult<
-  [YamlParseParams],
+  YamlParseParams,
   { data: unknown; children: [] },
   { error: YamlParseError | UnexpectedError; children: [] }
 > {
   const details = {
     source: "libs/yaml/src/ops/parse.ts",
-    input: [{ source, ...options }],
+    input: { source, ...options },
     children: [],
-  } satisfies ResultDetails<[YamlParseParams], []>;
+  } satisfies ResultDetails<YamlParseParams, []>;
 
   try {
     const data = parse(source, options) as unknown;
