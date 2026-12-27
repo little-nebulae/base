@@ -8,8 +8,7 @@ export const SCHEMA_VALIDATION_ERROR_CODE = "SCHEMA_VALIDATION_ERROR";
 export type SchemaValidationErrorCode = typeof SCHEMA_VALIDATION_ERROR_CODE;
 
 export class SchemaValidationError<
-  TCause extends StandardSchemaV1.FailureResult =
-    StandardSchemaV1.FailureResult,
+  TCause extends StandardSchemaV1.FailureResult,
 > extends BaseError<
   SchemaValidationErrorCode,
   TCause,
