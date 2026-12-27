@@ -10,7 +10,6 @@ export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
   const typescriptConfig = {
     extends: "@little-nebulae/typescript-config/base.json",
     compilerOptions: {
-      types: ["node"],
       paths: {
         "@/*": ["./src/*"],
       },
