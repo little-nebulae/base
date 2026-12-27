@@ -3,7 +3,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { createFailure, createSuccess } from "@little-nebulae/result";
 
-import { SchemaValidationError } from "@/error";
+import { SchemaValidationError } from "@/errors/validation";
 
 export async function schemaValidate<TSchema extends StandardSchemaV1>({
   schema,

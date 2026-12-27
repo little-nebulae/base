@@ -1,5 +1,5 @@
 export * from "@/format-issues";
 
-export * from "@/error";
+export * from "@/errors/validation";
 
 export * from "@/ops/validate";

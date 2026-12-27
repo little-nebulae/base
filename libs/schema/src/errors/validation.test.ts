@@ -1,7 +1,7 @@
 import { assert, expect, expectTypeOf, test } from "vitest";
 import { z } from "zod";
 
-import { SchemaValidationError } from "@/error";
+import { SchemaValidationError } from "@/errors/validation";
 
 test("ZodError should be assignable to SchemaValidationError's cause", () => {
   const parseResult = z.json().safeParse(undefined);
