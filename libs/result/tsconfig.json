@@ -1,9 +1,10 @@
 {
   "extends": "@little-nebulae/typescript-config/base.json",
   "compilerOptions": {
+    "types": ["vitest"],
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*", "tsdown.config.ts"]
+  "include": ["src/**/*", "tsdown.config.ts", "vitest.config.ts"]
 }
