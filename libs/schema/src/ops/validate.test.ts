@@ -2,7 +2,7 @@ import { assert, describe, expect, test } from "vitest";
 import { z } from "zod";
 
 import { SchemaValidationError } from "@/error";
-import { schemaValidate } from "@/validate";
+import { schemaValidate } from "@/ops/validate";
 
 describe("schemaValidate function should work with Zod schemas", async () => {
   test("when the input is valid", async () => {

@@ -2,4 +2,4 @@ export * from "@/format-issues";
 
 export * from "@/error";
 
-export * from "@/validate";
+export * from "@/ops/validate";
