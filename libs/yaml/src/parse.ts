@@ -8,11 +8,21 @@ import {
 import { createFailure, createSuccess } from "@little-nebulae/result";
 import { parse } from "yaml";
 
-import type { YamlParseOptions } from "@/types";
+import type {
+  YamlDocumentOptions,
+  YamlParseOptions,
+  YamlSchemaOptions,
+  YamlToJavaScriptOptions,
+} from "@/types";
 
 import { YamlParseError } from "@/parse-error";
 
-interface YamlParseParams extends YamlParseOptions {
+interface YamlParseParams
+  extends
+    YamlParseOptions,
+    YamlDocumentOptions,
+    YamlSchemaOptions,
+    YamlToJavaScriptOptions {
   source: string;
 }
 
