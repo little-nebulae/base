@@ -27,7 +27,7 @@ export async function parsePnpmWorkspace({
   | UnexpectedError
 > {
   const path = join(cwd, "pnpm-workspace.yaml");
-  const readFileResult = await nodeReadFileText(path);
+  const readFileResult = await nodeReadFileText({ path });
   if (!readFileResult.success) {
     return readFileResult;
   }
