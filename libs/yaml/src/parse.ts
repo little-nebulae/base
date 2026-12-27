@@ -15,7 +15,7 @@ import type {
   YamlToJavaScriptOptions,
 } from "@/types";
 
-import { YamlParseError } from "@/parse-error";
+import { YamlParseError } from "@/errors/parse";
 
 interface YamlParseParams
   extends
