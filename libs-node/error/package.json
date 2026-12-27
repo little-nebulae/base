@@ -15,10 +15,6 @@
     "access": "public",
     "tag": "latest"
   },
-  "scripts": {
-    "build": "tsdown",
-    "test": "vitest run"
-  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/error": "workspace:*",
