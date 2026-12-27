@@ -1,39 +1,26 @@
 import type { AnyBaseErrorCore } from "@little-nebulae/error";
 
 import type {
-  AnyChildrenDetails,
   DetailedFailure,
   DetailedSuccess,
   ResultDetails,
 } from "@/types/detailed";
 
-export function createDetailedSuccess<
-  TInput extends unknown,
-  T extends {
-    data: unknown;
-    children: AnyChildrenDetails;
-  },
->({
+export function createDetailedSuccess<TData>({
   data,
   details,
 }: {
-  data: T["data"];
-  details: ResultDetails<TInput, T["children"]>;
-}): DetailedSuccess<TInput, T> {
+  data: TData;
+  details: ResultDetails;
+}): DetailedSuccess<TData> {
   return { success: true, data, details };
 }
-export function createDetailedFailure<
-  TInput extends unknown,
-  T extends {
-    error: AnyBaseErrorCore;
-    children: AnyChildrenDetails;
-  },
->({
+export function createDetailedFailure<TError extends AnyBaseErrorCore>({
   error,
   details,
 }: {
-  error: T["error"];
-  details: ResultDetails<TInput, T["children"]>;
-}): DetailedFailure<TInput, T> {
+  error: TError;
+  details: ResultDetails;
+}): DetailedFailure<TError> {
   return { success: false, error, details };
 }
