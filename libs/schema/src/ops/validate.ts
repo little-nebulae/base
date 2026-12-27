@@ -21,15 +21,15 @@ export async function schemaValidate<
   schema: TSchema;
   input: TInput;
 }): AsyncDetailedResult<
-  [{ schema: TSchema; input: TInput }],
+  { schema: TSchema; input: TInput },
   { data: StandardSchemaV1.InferOutput<TSchema>; children: [] },
   { error: SchemaValidationError; children: [] }
 > {
   const details = {
     source: "libs/schema/src/ops/validate.ts",
-    input: [{ schema, input }],
+    input: { schema, input },
     children: [],
-  } satisfies ResultDetails<[{ schema: TSchema; input: TInput }], []>;
+  } satisfies ResultDetails<{ schema: TSchema; input: TInput }, []>;
 
   let result = schema["~standard"].validate(input);
   if (result instanceof Promise) {
