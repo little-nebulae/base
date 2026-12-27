@@ -14,3 +14,5 @@ export const FILE_NAME_ENUM = {
   TYPESCRIPT_CONFIG: "tsconfig.json",
   TSDOWN_CONFIG: "tsdown.config.ts",
 } as const;
+
+export const JSON_SPACE = 2;

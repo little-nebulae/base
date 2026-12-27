@@ -6,7 +6,7 @@ import { stringifyJsonValue } from "@little-nebulae/json";
 import { nodeWriteFileText } from "@little-nebulae/node-fs";
 import { join } from "node:path";
 
-import { FILE_NAME_ENUM, PACKAGE_NAME_ENUM } from "@/constants";
+import { FILE_NAME_ENUM, JSON_SPACE, PACKAGE_NAME_ENUM } from "@/constants";
 
 export async function writePackageManifest({
   dirPath,
@@ -44,7 +44,10 @@ export async function writePackageManifest({
   } satisfies PackageJson;
 
   const path = join(dirPath, FILE_NAME_ENUM.PACKAGE_MANIFEST);
-  const text = stringifyJsonValue({ value: packageManifest, space: 2 });
+  const text = stringifyJsonValue({
+    value: packageManifest,
+    space: JSON_SPACE,
+  });
   const writeResult = await nodeWriteFileText({ path, text });
   return writeResult;
 }

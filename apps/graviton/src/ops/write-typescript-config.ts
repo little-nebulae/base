@@ -4,7 +4,12 @@ import { stringifyJsonValue } from "@little-nebulae/json";
 import { nodeWriteFileText } from "@little-nebulae/node-fs";
 import { join } from "node:path";
 
-import { DIR_NAME_ENUM, FILE_NAME_ENUM, PACKAGE_NAME_ENUM } from "@/constants";
+import {
+  DIR_NAME_ENUM,
+  FILE_NAME_ENUM,
+  JSON_SPACE,
+  PACKAGE_NAME_ENUM,
+} from "@/constants";
 
 export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
   const typescriptConfig = {
@@ -18,7 +23,10 @@ export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
   } satisfies TsConfigJson;
 
   const path = join(dirPath, FILE_NAME_ENUM.TYPESCRIPT_CONFIG);
-  const text = stringifyJsonValue({ value: typescriptConfig, space: 2 });
+  const text = stringifyJsonValue({
+    value: typescriptConfig,
+    space: JSON_SPACE,
+  });
   const writeResult = await nodeWriteFileText({ path, text });
   return writeResult;
 }
