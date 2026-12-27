@@ -198,6 +198,9 @@ catalogs:
     tsdown:
       specifier: 0.23.12
       version: 0.23.12
+    type-fest:
+      specifier: 6.0.3
+      version: 6.0.3
     typescript:
       specifier: 7.1.2
       version: 7.1.2
@@ -391,6 +394,42 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
+
+  libs/json:
+    devDependencies:
+      '@arethetypeswrong/core':
+        specifier: 'catalog:'
+        version: 0.18.5
+      '@little-nebulae/error':
+        specifier: workspace:*
+        version: link:../error
+      '@little-nebulae/result':
+        specifier: workspace:*
+        version: link:../result
+      '@little-nebulae/tsdown-config':
+        specifier: workspace:*
+        version: link:../../configs/tsdown
+      '@little-nebulae/typescript-config':
+        specifier: workspace:*
+        version: link:../../configs/typescript
+      '@little-nebulae/vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest
+      publint:
+        specifier: 'catalog:'
+        version: 0.3.25
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12))
 
   libs/result:
     devDependencies:
@@ -1473,6 +1512,10 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
+  tagged-tag@1.0.0:
+    resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
+    engines: {node: '>=20'}
+
   tinybench@6.2.6:
     resolution: {integrity: sha512-0VTuwLCnhglnPcrN1N4QAE2OIjYP25YJy6/o5YEYG6I9vrJ+z60WX4tLgozOyxo4M5P0XwLO/SnwPfH+mlR/Yg==}
     engines: {node: '>=20.0.0'}
@@ -1532,6 +1575,10 @@ packages:
   turbo@2.11.17:
     resolution: {integrity: sha512-ISA2d/v3zKaj1OCzV+KX6kAzjU44x0+1p6YrP+NYWzxm7L4CoXwxFAJhzpWEsMmTwOs8bFiV8ms8olpu8QTY0w==}
     hasBin: true
+
+  type-fest@6.0.3:
+    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
+    engines: {node: '>=22'}
 
   typescript@5.6.1-rc:
     resolution: {integrity: sha512-E3b2+1zEFu84jB0YQi9BORDjz9+jGbwwy1Zi3G0LUNw7a7cePUrHMRNy8aPh53nXpkFGVHSxIZo5vKTfYaFiBQ==}
@@ -2339,6 +2386,8 @@ snapshots:
 
   std-env@4.3.0: {}
 
+  tagged-tag@1.0.0: {}
+
   tinybench@6.2.6: {}
 
   tinyexec@1.6.0: {}
@@ -2390,6 +2439,10 @@ snapshots:
       '@turbo/linux-arm64': 2.11.17
       '@turbo/windows-64': 2.11.17
       '@turbo/windows-arm64': 2.11.17
+
+  type-fest@6.0.3:
+    dependencies:
+      tagged-tag: 1.0.0
 
   typescript@5.6.1-rc: {}
 
