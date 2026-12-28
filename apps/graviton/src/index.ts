@@ -39,8 +39,6 @@ if (!packages || packages.length === 0) {
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
 
-outro("Operation completed.");
-
 const packageKind = await select({
   message: "What would you like to generate?",
   options: [
@@ -58,3 +56,5 @@ if (isCancel(packageKind)) {
   cancel("Operation canceled.");
   process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
 }
+
+outro("Operation completed.");
