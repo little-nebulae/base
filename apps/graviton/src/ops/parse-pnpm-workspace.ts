@@ -2,14 +2,13 @@ import type { UnexpectedError } from "@little-nebulae/error";
 import type { NodeSystemError } from "@little-nebulae/node-error";
 import type { AsyncResult } from "@little-nebulae/result";
 import type { YamlParseError } from "@little-nebulae/yaml";
-import type { ZodError } from "zod";
 
 import { nodeReadFileText } from "@little-nebulae/node-fs";
 import { createFailure, createSuccess } from "@little-nebulae/result";
 import { SchemaValidationError } from "@little-nebulae/schema";
 import { yamlParse } from "@little-nebulae/yaml";
+import { ArkErrors } from "arktype";
 import { join } from "node:path";
-import { prettifyError } from "zod";
 
 import type { PnpmWorkspace } from "@/schemas/pnpm-workspace";
 
@@ -23,7 +22,7 @@ export async function parsePnpmWorkspace({
   PnpmWorkspace,
   | NodeSystemError<"NO_ENTRY">
   | YamlParseError
-  | SchemaValidationError<ZodError>
+  | SchemaValidationError<ArkErrors>
   | UnexpectedError
 > {
   const path = join(cwd, "pnpm-workspace.yaml");
@@ -39,17 +38,15 @@ export async function parsePnpmWorkspace({
   }
   const value = parseYamlResult.data;
 
-  const validateResult = PnpmWorkspaceSchema.safeParse(value);
-  if (!validateResult.success) {
+  const validateResult = PnpmWorkspaceSchema(value);
+  if (validateResult instanceof ArkErrors) {
     return createFailure(
       new SchemaValidationError({
-        message: prettifyError(validateResult.error),
-        cause: validateResult.error,
+        message: validateResult.summary,
+        cause: validateResult,
         vendor: PnpmWorkspaceSchema["~standard"].vendor,
       }),
     );
   }
-  const { data } = validateResult;
-
-  return createSuccess(data);
+  return createSuccess(validateResult);
 }

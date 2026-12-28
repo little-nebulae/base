@@ -1,8 +1,8 @@
-import { z } from "zod";
+import { type } from "arktype";
 
-export const PnpmWorkspaceSchema = z.object({
-  packages: z.string().array().exactOptional(),
-  catalog: z.record(z.string(), z.string()).exactOptional(),
-  savePrefix: z.enum(["^", "~", "", "="]).exactOptional().default("^"),
+export const PnpmWorkspaceSchema = type({
+  "packages?": "string[]",
+  "catalog?": "Record<string, string>",
+  savePrefix: type.enumerated("^", "~", "", "=").default("^"),
 });
-export type PnpmWorkspace = z.infer<typeof PnpmWorkspaceSchema>;
+export type PnpmWorkspace = typeof PnpmWorkspaceSchema.infer;
