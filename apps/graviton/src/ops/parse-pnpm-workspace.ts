@@ -26,7 +26,7 @@ function cleanPattern(pattern: string) {
 function parsePackagesField(packages: string[] = []) {
   const includePatterns = packages
     .filter((pattern) => !pattern.startsWith("!"))
-    .map(cleanPattern);
+    .map((pattern) => cleanPattern(pattern));
   const excludePatterns = packages
     .filter((pattern) => pattern.startsWith("!"))
     .map((pattern) => cleanPattern(pattern.slice(1)));
