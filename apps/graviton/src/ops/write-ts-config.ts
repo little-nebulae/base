@@ -11,7 +11,11 @@ import {
   PACKAGE_NAME_ENUM,
 } from "@/constants";
 
-export async function writeTsConfig({ dirPath }: { dirPath: string }) {
+export async function writeTsConfig({
+  packageDirPath,
+}: {
+  packageDirPath: string;
+}) {
   const tsConfig = {
     extends: `${PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG}/base.json`,
     compilerOptions: {
@@ -22,7 +26,7 @@ export async function writeTsConfig({ dirPath }: { dirPath: string }) {
     include: [`${DIR_NAME_ENUM.SRC}/**/*`, FILE_NAME_ENUM.TSDOWN_CONFIG],
   } satisfies TsConfigJson;
 
-  const path = join(dirPath, FILE_NAME_ENUM.TS_CONFIG);
+  const path = join(packageDirPath, FILE_NAME_ENUM.TS_CONFIG);
   const text = jsonStringifyLosslessly({
     value: tsConfig,
     space: JSON_SPACE,
@@ -31,7 +35,11 @@ export async function writeTsConfig({ dirPath }: { dirPath: string }) {
   return writeResult;
 }
 
-export async function writeTsBuildConfig({ dirPath }: { dirPath: string }) {
+export async function writeTsBuildConfig({
+  packageDirPath,
+}: {
+  packageDirPath: string;
+}) {
   const tsBuildConfig = {
     extends: `./${FILE_NAME_ENUM.TS_CONFIG}`,
     compilerOptions: {
@@ -40,7 +48,7 @@ export async function writeTsBuildConfig({ dirPath }: { dirPath: string }) {
     include: [`${DIR_NAME_ENUM.SRC}/**/*`],
   } satisfies TsConfigJson;
 
-  const path = join(dirPath, FILE_NAME_ENUM.TS_BUILD_CONFIG);
+  const path = join(packageDirPath, FILE_NAME_ENUM.TS_BUILD_CONFIG);
   const text = jsonStringifyLosslessly({
     value: tsBuildConfig,
     space: JSON_SPACE,
