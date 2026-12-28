@@ -30,9 +30,9 @@ if (!parsePnpmWorkspaceResult.success) {
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
 
-const { packages } = parsePnpmWorkspaceResult.data;
+const { pnpmWorkspace } = parsePnpmWorkspaceResult.data;
 
-if (!packages || packages.length === 0) {
+if (!pnpmWorkspace.packages || pnpmWorkspace.packages.length === 0) {
   log.error("Graviton only works with monorepos.");
   log.info(`Please define your packages in ${FILE_NAME_ENUM.PNPM_WORKSPACE}`);
   outro("Operation failed.");

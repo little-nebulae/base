@@ -8,19 +8,55 @@ import { createFailure, createSuccess } from "@little-nebulae/result";
 import { SchemaValidationError } from "@little-nebulae/schema";
 import { yamlParse } from "@little-nebulae/yaml";
 import { ArkErrors } from "arktype";
-import { join } from "node:path";
+import { join, posix } from "node:path";
+import picomatch from "picomatch";
 
 import type { PnpmWorkspace } from "@/schemas/pnpm-workspace";
 
 import { FILE_NAME_ENUM } from "@/constants";
 import { PnpmWorkspaceSchema } from "@/schemas/pnpm-workspace";
 
-export async function parsePnpmWorkspace({
-  cwd,
-}: {
-  cwd: string;
-}): AsyncResult<
-  PnpmWorkspace,
+function parsePackagesField(packages: string[] = []) {
+  function cleanPattern(pattern: string) {
+    const normalizedPattern = posix.normalize(pattern);
+    return normalizedPattern.endsWith("/")
+      ? normalizedPattern.slice(0, -1)
+      : normalizedPattern;
+  }
+
+  const includePatterns = packages
+    .filter((pattern) => !pattern.startsWith("!"))
+    .map(cleanPattern);
+  const excludePatterns = packages
+    .filter((pattern) => pattern.startsWith("!"))
+    .map((pattern) => cleanPattern(pattern.slice(1)));
+
+  const parentDirs = [
+    ...new Set(
+      includePatterns
+        .map((pattern) => picomatch.scan(pattern))
+        .filter((scanned) => scanned.isGlob)
+        .map((scanned) => scanned.base || "."),
+    ),
+  ];
+
+  const isIncluded = picomatch(includePatterns);
+  const isExcluded = picomatch(excludePatterns);
+
+  function isValidPackageDir(packageDir: string) {
+    const cleaned = cleanPattern(packageDir);
+    return isIncluded(cleaned) && !isExcluded(cleaned);
+  }
+
+  return { parentDirs, isValidPackageDir };
+}
+
+export async function parsePnpmWorkspace({ cwd }: { cwd: string }): AsyncResult<
+  {
+    pnpmWorkspace: PnpmWorkspace;
+    parentDirs: string[];
+    isValidPackageDir: (packageDir: string) => boolean;
+  },
   | NodeSystemError<"NO_ENTRY">
   | YamlParseError
   | SchemaValidationError<ArkErrors>
@@ -49,5 +85,13 @@ export async function parsePnpmWorkspace({
       }),
     );
   }
-  return createSuccess(validateResult);
+  const { packages } = validateResult;
+
+  const { parentDirs, isValidPackageDir } = parsePackagesField(packages);
+
+  return createSuccess({
+    pnpmWorkspace: validateResult,
+    parentDirs,
+    isValidPackageDir,
+  });
 }
