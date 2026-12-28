@@ -1,6 +1,6 @@
-import { intro, log, outro } from "@clack/prompts";
+import { cancel, intro, isCancel, log, outro, select } from "@clack/prompts";
 
-import { EXIT_CODE_ENUM, FILE_NAME_ENUM } from "@/constants";
+import { EXIT_CODE_ENUM, FILE_NAME_ENUM, PACKAGE_KIND_ENUM } from "@/constants";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
 
 const cwd = process.cwd();
@@ -40,3 +40,21 @@ if (!packages || packages.length === 0) {
 }
 
 outro("Operation completed.");
+
+const packageKind = await select({
+  message: "What would you like to generate?",
+  options: [
+    { value: PACKAGE_KIND_ENUM.LIB, label: "A library" },
+    {
+      value: PACKAGE_KIND_ENUM.WEB_APP,
+      label: "A web app",
+      disabled: true,
+      hint: "Coming soon",
+    },
+  ],
+  initialValue: "lib",
+});
+if (isCancel(packageKind)) {
+  cancel("Operation canceled.");
+  process.kill(process.pid, "SIGINT");
+}
