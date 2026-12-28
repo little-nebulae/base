@@ -14,10 +14,10 @@ export async function nodeWriteFileText({
   text: string;
 }): AsyncResult<void, UnexpectedError> {
   try {
-    const data = await writeFile(path, text, {
+    await writeFile(path, text, {
       encoding: NODE_FS_DEFAULT_CHARACTER_ENCODING,
     });
-    return createSuccess(data);
+    return createSuccess(undefined);
   } catch (cause) {
     const operation = `write text to file at ${path}`;
     return createFailure(
