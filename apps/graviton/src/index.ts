@@ -7,6 +7,7 @@ import {
   select,
   text,
 } from "@clack/prompts";
+import { join } from "node:path";
 import validate from "validate-npm-package-name";
 
 import {
@@ -44,7 +45,8 @@ if (!parsePnpmWorkspaceResult.success) {
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
 
-const { pnpmWorkspace, parentDirs } = parsePnpmWorkspaceResult.data;
+const { pnpmWorkspace, parentDirs, isValidPackageDir } =
+  parsePnpmWorkspaceResult.data;
 
 if (!pnpmWorkspace.packages || pnpmWorkspace.packages.length === 0) {
   log.error("Graviton only works with monorepos.");
@@ -97,6 +99,28 @@ const parentDir = await select({
   options: parentDirs.map((dir) => ({ value: dir })),
 });
 if (isCancel(parentDir)) {
+  cancel("Operation canceled.");
+  process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
+}
+
+const defaultPackageDir = packageName.startsWith(PACKAGE_NAME_PREFIX)
+  ? packageName.slice(PACKAGE_NAME_PREFIX.length)
+  : packageName;
+const packageDir = await text({
+  message: "What is the name of this package's directory?",
+  defaultValue: defaultPackageDir,
+  initialValue: defaultPackageDir,
+  validate: (value) => {
+    if (value === undefined) {
+      return "Package's directory must be defined";
+    }
+    if (isValidPackageDir(join(parentDir, value))) {
+      return undefined;
+    }
+    return "Invalid directory";
+  },
+});
+if (isCancel(packageDir)) {
   cancel("Operation canceled.");
   process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
 }
