@@ -33,6 +33,36 @@
       "rules": {
         "vitest/consistent-test-it": ["error", { "withinDescribe": "test" }]
       }
+    },
+    {
+      "files": [
+        "src/**/*.{ts,tsx}",
+        "!**/*.{test,test-d,spec,spec-d}.{ts,tsx}",
+        "!**/__tests__/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/*.test",
+                  "**/*.test-d",
+                  "**/*.spec",
+                  "**/*.spec-d",
+                  "**/*.test.*",
+                  "**/*.test-d.*",
+                  "**/*.spec.*",
+                  "**/*.spec-d.*",
+                  "**/__tests__/**"
+                ],
+                "message": "Production code must not import test code."
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
