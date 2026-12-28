@@ -196,8 +196,8 @@ catalogs:
       specifier: 0.3.25
       version: 0.3.25
     tsdown:
-      specifier: 0.23.12
-      version: 0.23.12
+      specifier: 0.23.13
+      version: 0.23.13
     type-fest:
       specifier: 6.0.3
       version: 6.0.3
@@ -272,7 +272,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
@@ -293,7 +293,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -316,7 +316,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -346,7 +346,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -376,7 +376,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -415,7 +415,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -439,7 +439,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -469,7 +469,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
@@ -502,7 +502,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -542,7 +542,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -579,7 +579,7 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1621,14 +1621,14 @@ packages:
   tinyps@0.5.2:
     resolution: {integrity: sha512-sYhvdbpuo2rGE7u/jPUMiZz4H2LCaOodUtRD9ot4DLNFQbr884g9zozoJnxLI+1r4hXqWkmdHUl8Yig2Rllxxw==}
 
-  tsdown@0.23.12:
-    resolution: {integrity: sha512-WTzOcIIaQJtrJEgclNUz9pIzBrUZOtb5qjX+0cK+WibMETdwd5GybihvTJkWpqRwtRYB1E6vBs8jCCowKCMCIQ==}
+  tsdown@0.23.13:
+    resolution: {integrity: sha512-7xwZtXbEtvHYRJw72asmg1y3Z4Yv+4g6j6ASt4lfudkyHYOBAXno7AgXxVZZtDV1VP2AesKEKpBsi3UE3rUgrg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@arethetypeswrong/core': ^0.18.1
-      '@tsdown/css': 0.23.12
-      '@tsdown/exe': 0.23.12
+      '@tsdown/css': 0.23.13
+      '@tsdown/exe': 0.23.13
       '@vitejs/devtools': '*'
       publint: ^0.3.8
       tsx: '*'
@@ -2492,7 +2492,7 @@ snapshots:
 
   tinyps@0.5.2: {}
 
-  tsdown@0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2):
+  tsdown@0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
