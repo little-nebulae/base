@@ -37,4 +37,14 @@ describe("schemaValidate function should work with ArkType schemas", async () =>
     assert(result.success);
     expect(result.data).toStrictEqual(input);
   });
+
+  test("when the input is invalid", async () => {
+    const schema = type("string.nonblank");
+    const input = "";
+
+    const result = await schemaValidate({ schema, input });
+
+    assert(!result.success);
+    expect(result.error).toBeInstanceOf(SchemaValidationError);
+  });
 });
