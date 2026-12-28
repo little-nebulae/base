@@ -12,6 +12,7 @@ catalog:
   "@arethetypeswrong/core": 0.18.5
   "@oxc-node/cli": 1.2.1
   "@types/node": 26.6.12
+  arktype: 3.0.11
   bingo: 0.18.2
   publint: 0.3.25
   tsdown: 0.23.13
@@ -31,5 +32,7 @@ blockExoticSubdeps: true
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 1440
 permissions:
+  arktype:
+    skills: false
   tsdown:
     skills: false

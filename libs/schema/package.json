@@ -30,6 +30,7 @@
     "@little-nebulae/tsdown-config": "workspace:*",
     "@little-nebulae/typescript-config": "workspace:*",
     "@little-nebulae/vitest-config": "workspace:*",
+    "arktype": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
