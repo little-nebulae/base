@@ -30,3 +30,21 @@ export async function writeTsConfig({ dirPath }: { dirPath: string }) {
   const writeResult = await nodeWriteFileText({ path, text });
   return writeResult;
 }
+
+export async function writeTsBuildConfig({ dirPath }: { dirPath: string }) {
+  const tsBuildConfig = {
+    extends: `./${FILE_NAME_ENUM.TS_CONFIG}`,
+    compilerOptions: {
+      types: [],
+    },
+    include: [`${DIR_NAME_ENUM.SRC}/**/*`],
+  } satisfies TsConfigJson;
+
+  const path = join(dirPath, FILE_NAME_ENUM.TS_BUILD_CONFIG);
+  const text = jsonStringifyLosslessly({
+    value: tsBuildConfig,
+    space: JSON_SPACE,
+  });
+  const writeResult = await nodeWriteFileText({ path, text });
+  return writeResult;
+}

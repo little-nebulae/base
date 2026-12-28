@@ -12,6 +12,7 @@ export const DIR_NAME_ENUM = {
 export const FILE_NAME_ENUM = {
   PACKAGE_MANIFEST: "package.json",
   TS_CONFIG: "tsconfig.json",
+  TS_BUILD_CONFIG: "tsconfig.build.json",
   TSDOWN_CONFIG: "tsdown.config.ts",
 } as const;
 
