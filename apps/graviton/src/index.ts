@@ -7,7 +7,7 @@ import {
   select,
   text,
 } from "@clack/prompts";
-import { join } from "node:path";
+import { posix } from "node:path";
 import validate from "validate-npm-package-name";
 
 import {
@@ -114,7 +114,7 @@ const packageDir = await text({
     if (value === undefined) {
       return "Package's directory must be defined";
     }
-    if (isValidPackageDir(join(parentDir, value))) {
+    if (isValidPackageDir(posix.join(parentDir, value))) {
       return undefined;
     }
     return "Invalid directory";
