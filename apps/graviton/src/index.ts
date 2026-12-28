@@ -7,10 +7,12 @@ import {
   select,
   text,
 } from "@clack/prompts";
-import { posix } from "node:path";
+import { makeDirRecursively } from "@little-nebulae/node-fs";
+import { join, posix } from "node:path";
 import validate from "validate-npm-package-name";
 
 import {
+  DIR_NAME_ENUM,
   EXIT_CODE_ENUM,
   FILE_NAME_ENUM,
   PACKAGE_KIND_ENUM,
@@ -124,6 +126,18 @@ const packageDir = await text({
 if (isCancel(packageDir)) {
   cancel("Operation canceled.");
   process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
+}
+
+log.info("Generating files and directories...");
+const packageDirPath = join(cwd, parentDir, packageDir);
+
+const makeSrcResult = await makeDirRecursively({
+  path: join(packageDirPath, DIR_NAME_ENUM.SRC),
+});
+if (!makeSrcResult.success) {
+  log.error(makeSrcResult.error.message);
+  outro("Operation failed.");
+  process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
 
 outro("Operation completed.");
