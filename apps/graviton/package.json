@@ -23,7 +23,8 @@
     "@little-nebulae/schema": "workspace:*",
     "@little-nebulae/yaml": "workspace:*",
     "arktype": "catalog:",
-    "picomatch": "catalog:"
+    "picomatch": "catalog:",
+    "validate-npm-package-name": "8.0.0"
   },
   "devDependencies": {
     "@little-nebulae/tsdown-config": "workspace:*",
@@ -31,6 +32,7 @@
     "@oxc-node/cli": "catalog:",
     "@types/node": "catalog:",
     "@types/picomatch": "catalog:",
+    "@types/validate-npm-package-name": "4.0.2",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "type-fest": "catalog:",

@@ -1,6 +1,20 @@
-import { cancel, intro, isCancel, log, outro, select } from "@clack/prompts";
+import {
+  cancel,
+  intro,
+  isCancel,
+  log,
+  outro,
+  select,
+  text,
+} from "@clack/prompts";
+import validate from "validate-npm-package-name";
 
-import { EXIT_CODE_ENUM, FILE_NAME_ENUM, PACKAGE_KIND_ENUM } from "@/constants";
+import {
+  EXIT_CODE_ENUM,
+  FILE_NAME_ENUM,
+  PACKAGE_KIND_ENUM,
+  PACKAGE_NAME_PREFIX,
+} from "@/constants";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
 
 const cwd = process.cwd();
@@ -53,6 +67,27 @@ const packageKind = await select({
   initialValue: PACKAGE_KIND_ENUM.LIB,
 });
 if (isCancel(packageKind)) {
+  cancel("Operation canceled.");
+  process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
+}
+
+const packageName = await text({
+  message: "What is the package's name?",
+  initialValue: PACKAGE_NAME_PREFIX,
+  validate: (value) => {
+    if (value === undefined) {
+      return "Package's name must be defined";
+    }
+    const { validForNewPackages, errors, warnings } = validate(value);
+    if (validForNewPackages) {
+      return undefined;
+    }
+    const errorMessage = errors?.join("\n") ?? "";
+    const warningMessage = warnings?.join("\n") ?? "";
+    return errorMessage + warningMessage;
+  },
+});
+if (isCancel(packageName)) {
   cancel("Operation canceled.");
   process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
 }
