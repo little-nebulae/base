@@ -56,5 +56,5 @@ const packageKind = await select({
 });
 if (isCancel(packageKind)) {
   cancel("Operation canceled.");
-  process.kill(process.pid, "SIGINT");
+  process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
 }

@@ -1,3 +1,5 @@
+import { constants } from "node:os";
+
 export const PACKAGE_NAME_ENUM = {
   LITTLE_NEBULAE: {
     TSDOWN_CONFIG: "@little-nebulae/tsdown-config",
@@ -23,6 +25,7 @@ export const EXIT_CODE_ENUM = {
   SUCCESS: 0,
   FAILURE: {
     DEFAULT: 1,
+    INTERRUPTED: 128 + constants.signals.SIGINT,
   },
 } as const;
 
