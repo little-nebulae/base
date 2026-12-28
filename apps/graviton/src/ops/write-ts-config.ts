@@ -11,8 +11,8 @@ import {
   PACKAGE_NAME_ENUM,
 } from "@/constants";
 
-export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
-  const typescriptConfig = {
+export async function writeTsConfig({ dirPath }: { dirPath: string }) {
+  const tsConfig = {
     extends: `${PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG}/base.json`,
     compilerOptions: {
       paths: {
@@ -24,7 +24,7 @@ export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
 
   const path = join(dirPath, FILE_NAME_ENUM.TS_CONFIG);
   const text = jsonStringifyLosslessly({
-    value: typescriptConfig,
+    value: tsConfig,
     space: JSON_SPACE,
   });
   const writeResult = await nodeWriteFileText({ path, text });
