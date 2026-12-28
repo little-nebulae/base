@@ -111,8 +111,9 @@ const packageDir = await text({
   defaultValue: defaultPackageDir,
   initialValue: defaultPackageDir,
   validate: (value) => {
-    if (value === undefined) {
-      return "Package's directory must be defined";
+    if (!value) {
+      // Let empty input fallbacks to defaultValue
+      return undefined;
     }
     if (isValidPackageDir(posix.join(parentDir, value))) {
       return undefined;
