@@ -13,7 +13,7 @@ import {
 
 export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
   const typescriptConfig = {
-    extends: `${PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TYPESCRIPT_CONFIG}/base.json`,
+    extends: `${PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG}/base.json`,
     compilerOptions: {
       paths: {
         "@/*": [`./${DIR_NAME_ENUM.SRC}/*`],
@@ -22,7 +22,7 @@ export async function writeTypeScriptConfig({ dirPath }: { dirPath: string }) {
     include: [`${DIR_NAME_ENUM.SRC}/**/*`, FILE_NAME_ENUM.TSDOWN_CONFIG],
   } satisfies TsConfigJson;
 
-  const path = join(dirPath, FILE_NAME_ENUM.TYPESCRIPT_CONFIG);
+  const path = join(dirPath, FILE_NAME_ENUM.TS_CONFIG);
   const text = jsonStringifyLosslessly({
     value: typescriptConfig,
     space: JSON_SPACE,

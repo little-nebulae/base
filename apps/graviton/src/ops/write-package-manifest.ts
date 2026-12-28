@@ -36,7 +36,7 @@ export async function writePackageManifest({
     devDependencies: {
       "@arethetypeswrong/core": "catalog:",
       [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TSDOWN_CONFIG]: "workspace:*",
-      [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TYPESCRIPT_CONFIG]: "workspace:*",
+      [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG]: "workspace:*",
       publint: "catalog:",
       tsdown: "catalog:",
       typescript: "catalog:",
