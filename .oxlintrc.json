@@ -1,6 +1,10 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "ignorePatterns": ["routeTree.gen.ts"],
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
   "plugins": [
     "eslint",
     "import",
@@ -10,9 +14,9 @@
     "typescript",
     "unicorn"
   ],
-  "options": {
-    "typeAware": true,
-    "typeCheck": true
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
   },
   "rules": {
     "no-shadow": "error",
