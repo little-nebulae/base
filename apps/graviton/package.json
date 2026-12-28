@@ -11,6 +11,7 @@
     "tag": "latest"
   },
   "dependencies": {
+    "@clack/prompts": "catalog:",
     "@little-nebulae/error": "workspace:*",
     "@little-nebulae/json": "workspace:*",
     "@little-nebulae/node-error": "workspace:*",
