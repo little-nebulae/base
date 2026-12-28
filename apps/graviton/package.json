@@ -10,6 +10,9 @@
     "access": "public",
     "tag": "latest"
   },
+  "scripts": {
+    "start": "oxnode ./src/index.ts"
+  },
   "dependencies": {
     "@clack/prompts": "catalog:",
     "@little-nebulae/error": "workspace:*",
@@ -24,6 +27,7 @@
   "devDependencies": {
     "@little-nebulae/tsdown-config": "workspace:*",
     "@little-nebulae/typescript-config": "workspace:*",
+    "@oxc-node/cli": "catalog:",
     "@types/node": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
