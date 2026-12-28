@@ -10,6 +10,7 @@ export const DIR_NAME_ENUM = {
 };
 
 export const FILE_NAME_ENUM = {
+  PNPM_WORKSPACE: "pnpm-workspace.yaml",
   PACKAGE_MANIFEST: "package.json",
   TS_CONFIG: "tsconfig.json",
   TS_BUILD_CONFIG: "tsconfig.build.json",
@@ -17,3 +18,10 @@ export const FILE_NAME_ENUM = {
 } as const;
 
 export const JSON_SPACE = 2;
+
+export const EXIT_CODE_ENUM = {
+  SUCCESS: 0,
+  FAILURE: {
+    DEFAULT: 1,
+  },
+} as const;

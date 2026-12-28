@@ -12,6 +12,7 @@ import { join } from "node:path";
 
 import type { PnpmWorkspace } from "@/schemas/pnpm-workspace";
 
+import { FILE_NAME_ENUM } from "@/constants";
 import { PnpmWorkspaceSchema } from "@/schemas/pnpm-workspace";
 
 export async function parsePnpmWorkspace({
@@ -25,7 +26,7 @@ export async function parsePnpmWorkspace({
   | SchemaValidationError<ArkErrors>
   | UnexpectedError
 > {
-  const path = join(cwd, "pnpm-workspace.yaml");
+  const path = join(cwd, FILE_NAME_ENUM.PNPM_WORKSPACE);
   const readFileResult = await nodeReadFileText({ path });
   if (!readFileResult.success) {
     return readFileResult;
