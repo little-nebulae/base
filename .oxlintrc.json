@@ -16,13 +16,17 @@
   ],
   "categories": {
     "correctness": "error",
-    "suspicious": "warn"
+    "suspicious": "warn",
+    "pedantic": "warn",
+    "perf": "warn"
   },
   "rules": {
+    "require-await": "off",
     "no-shadow": "error",
     "import/consistent-type-specifier-style": "error",
     "import/no-cycle": "error",
     "import/no-duplicates": "error",
+    "typescript/prefer-readonly-parameter-types": "off",
     "typescript/consistent-type-exports": "error",
     "typescript/consistent-type-imports": "error",
     "typescript/promise-function-async": "error",

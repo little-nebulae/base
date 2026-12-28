@@ -5,7 +5,7 @@ import { z } from "zod";
 import { SchemaValidationError } from "@/errors/validation";
 import { schemaValidate } from "@/ops/validate";
 
-describe("schemaValidate function should work with Zod schemas", async () => {
+describe("schemaValidate function should work with Zod schemas", () => {
   test("when the input is valid", async () => {
     const schema = z.json();
     const input = { key: "value" };
@@ -27,7 +27,7 @@ describe("schemaValidate function should work with Zod schemas", async () => {
   });
 });
 
-describe("schemaValidate function should work with ArkType schemas", async () => {
+describe("schemaValidate function should work with ArkType schemas", () => {
   test("when the input is valid", async () => {
     const schema = type("object.json");
     const input = { key: "value" };
