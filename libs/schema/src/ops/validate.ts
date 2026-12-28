@@ -5,15 +5,12 @@ import { createFailure, createSuccess } from "@little-nebulae/result";
 
 import { SchemaValidationError } from "@/errors/validation";
 
-export async function schemaValidate<
-  TSchema extends StandardSchemaV1,
-  TInput extends unknown,
->({
+export async function schemaValidate<TSchema extends StandardSchemaV1>({
   schema,
   input,
 }: {
   schema: TSchema;
-  input: TInput;
+  input: unknown;
 }): AsyncResult<
   StandardSchemaV1.InferOutput<TSchema>,
   SchemaValidationError<StandardSchemaV1.FailureResult>
