@@ -1,4 +1,4 @@
-import { intro, log } from "@clack/prompts";
+import { intro, log, outro } from "@clack/prompts";
 
 import { EXIT_CODE_ENUM, FILE_NAME_ENUM } from "@/constants";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
@@ -15,18 +15,18 @@ if (!parsePnpmWorkspaceResult.success) {
   if (parsePnpmWorkspaceError.code === "NODE_NO_ENTRY_SYSTEM_ERROR") {
     log.error(`Failed to find ${FILE_NAME_ENUM.PNPM_WORKSPACE} in ${cwd}.`);
     log.info("Graviton only works with monorepos using pnpm workspace.");
-    process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
-  }
-
-  if (
+  } else if (
     parsePnpmWorkspaceError.code === "YAML_PARSE_ERROR" ||
     parsePnpmWorkspaceError.code === "SCHEMA_VALIDATION_ERROR"
   ) {
     log.error(`Failed to parse ${FILE_NAME_ENUM.PNPM_WORKSPACE} content:`);
+    log.error(parsePnpmWorkspaceError.message);
   } else {
     log.error(`Failed to parse ${FILE_NAME_ENUM.PNPM_WORKSPACE}:`);
+    log.error(parsePnpmWorkspaceError.message);
   }
-  log.error(parsePnpmWorkspaceError.message);
+
+  outro("Operation failed.");
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
 
@@ -35,5 +35,8 @@ const { packages } = parsePnpmWorkspaceResult.data;
 if (!packages || packages.length === 0) {
   log.error("Graviton only works with monorepos.");
   log.info(`Please define your packages in ${FILE_NAME_ENUM.PNPM_WORKSPACE}`);
+  outro("Operation failed.");
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
+
+outro("Operation completed.");
