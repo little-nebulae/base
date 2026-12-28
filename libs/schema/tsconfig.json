@@ -1,7 +1,7 @@
 {
   "extends": "@little-nebulae/typescript-config/base.json",
   "compilerOptions": {
-    "types": ["arktype", "vitest"],
+    "types": ["arktype", "vitest", "zod"],
     "paths": {
       "@/*": ["./src/*"]
     }

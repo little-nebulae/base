@@ -39,12 +39,6 @@
   },
   "peerDependencies": {
     "@little-nebulae/error": "workspace:*",
-    "@little-nebulae/result": "workspace:*",
-    "zod": "^4.0.0"
-  },
-  "peerDependenciesMeta": {
-    "zod": {
-      "optional": true
-    }
+    "@little-nebulae/result": "workspace:*"
   }
 }
