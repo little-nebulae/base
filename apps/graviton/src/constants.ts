@@ -28,5 +28,5 @@ export const EXIT_CODE_ENUM = {
 
 export const PACKAGE_KIND_ENUM = {
   LIB: "lib",
-  WEB_APP: "web app",
+  WEB_APP: "web",
 } as const;
