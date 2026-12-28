@@ -195,9 +195,15 @@ catalogs:
     '@types/node':
       specifier: 26.6.12
       version: 26.6.12
+    '@types/picomatch':
+      specifier: 4.0.3
+      version: 4.0.3
     arktype:
       specifier: 3.0.11
       version: 3.0.11
+    picomatch:
+      specifier: 4.0.7
+      version: 4.0.7
     publint:
       specifier: 0.3.25
       version: 0.3.25
@@ -269,6 +275,9 @@ importers:
       arktype:
         specifier: 'catalog:'
         version: 3.0.11
+      picomatch:
+        specifier: 'catalog:'
+        version: 4.0.7
     devDependencies:
       '@little-nebulae/tsdown-config':
         specifier: workspace:*
@@ -282,6 +291,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      '@types/picomatch':
+        specifier: 'catalog:'
+        version: 4.0.3
       publint:
         specifier: 'catalog:'
         version: 0.3.25
@@ -1184,6 +1196,9 @@ packages:
 
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
+
+  '@types/picomatch@4.0.3':
+    resolution: {integrity: sha512-iG0T6+nYJ9FAPmx9SsUlnwcq1ZVRuCXcVEvWnntoPlrOpwtSTKNDC9uVAxTsC3PUvJ+99n4RpAcNgBbHX3JSnQ==}
 
   '@typescript/typescript-aix-ppc64@7.1.2':
     resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
@@ -2213,6 +2228,8 @@ snapshots:
   '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
+
+  '@types/picomatch@4.0.3': {}
 
   '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true

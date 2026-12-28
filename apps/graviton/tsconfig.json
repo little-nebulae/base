@@ -1,7 +1,7 @@
 {
   "extends": "@little-nebulae/typescript-config/base.json",
   "compilerOptions": {
-    "types": ["node", "type-fest"],
+    "types": ["node", "picomatch", "type-fest"],
     "paths": {
       "@/*": ["./src/*"]
     }

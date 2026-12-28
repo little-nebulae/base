@@ -22,13 +22,15 @@
     "@little-nebulae/result": "workspace:*",
     "@little-nebulae/schema": "workspace:*",
     "@little-nebulae/yaml": "workspace:*",
-    "arktype": "catalog:"
+    "arktype": "catalog:",
+    "picomatch": "catalog:"
   },
   "devDependencies": {
     "@little-nebulae/tsdown-config": "workspace:*",
     "@little-nebulae/typescript-config": "workspace:*",
     "@oxc-node/cli": "catalog:",
     "@types/node": "catalog:",
+    "@types/picomatch": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "type-fest": "catalog:",
