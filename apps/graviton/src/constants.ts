@@ -1,7 +1,7 @@
 import { constants } from "node:os";
 
 export const PACKAGE_SCOPE = "little-nebulae";
-export const PACKAGE_PREFIX = `@${PACKAGE_SCOPE}/`;
+export const PACKAGE_NAME_PREFIX = `@${PACKAGE_SCOPE}/`;
 
 export const PACKAGE_NAME_ENUM = {
   LITTLE_NEBULAE: {
