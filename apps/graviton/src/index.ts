@@ -19,6 +19,7 @@ import {
   PACKAGE_NAME_PREFIX,
 } from "@/constants";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
+import { writePackageManifest } from "@/ops/write-package-manifest";
 
 const cwd = process.cwd();
 
@@ -136,6 +137,16 @@ const makeSrcResult = await makeDirRecursively({
 });
 if (!makeSrcResult.success) {
   log.error(makeSrcResult.error.message);
+  outro("Operation failed.");
+  process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
+}
+
+const writePackageManifestResult = await writePackageManifest({
+  packageDirPath,
+  name: packageName,
+});
+if (!writePackageManifestResult.success) {
+  log.error(writePackageManifestResult.error.message);
   outro("Operation failed.");
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
