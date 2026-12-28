@@ -27,20 +27,22 @@ export async function nodeReadFileText({
     return createSuccess(text);
   } catch (error) {
     const operation = `read file's text at ${path}`;
-    if (isError(error) && isNodeErrnoException(error)) {
-      if (NodeSystemError.isCause("NO_ENTRY", error)) {
-        return createFailure(
-          new NodeSystemError({
-            message: composeErrorMessage({
-              operation,
-              reason: `the file ${basename(path)} or a directory component in ${path} does not exist or is a dangling symbolic link`,
-            }),
-            shortCode: "NO_ENTRY",
-            cause: error,
-            meta: null,
+    if (
+      isError(error) &&
+      isNodeErrnoException(error) &&
+      NodeSystemError.isCause("NO_ENTRY", error)
+    ) {
+      return createFailure(
+        new NodeSystemError({
+          message: composeErrorMessage({
+            operation,
+            reason: `the file ${basename(path)} or a directory component in ${path} does not exist or is a dangling symbolic link`,
           }),
-        );
-      }
+          shortCode: "NO_ENTRY",
+          cause: error,
+          meta: null,
+        }),
+      );
     }
     return createFailure(
       new UnexpectedError({
