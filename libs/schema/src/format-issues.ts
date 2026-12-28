@@ -14,8 +14,9 @@ export function formatIssues(
 
   for (const issue of sortedIssues) {
     lines.push(`✖ ${issue.message}`);
-    if (issue.path && issue.path.length > 0) {
-      lines.push(`  → at ${getDotPath(issue)}`);
+    const dotPath = getDotPath(issue);
+    if (dotPath !== null) {
+      lines.push(`  → at ${dotPath}`);
     }
   }
 
