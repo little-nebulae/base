@@ -16,14 +16,14 @@ import type { PnpmWorkspace } from "@/schemas/pnpm-workspace";
 import { FILE_NAME_ENUM } from "@/constants";
 import { PnpmWorkspaceSchema } from "@/schemas/pnpm-workspace";
 
-function parsePackagesField(packages: string[] = []) {
-  function cleanPattern(pattern: string) {
-    const normalizedPattern = posix.normalize(pattern);
-    return normalizedPattern.endsWith("/")
-      ? normalizedPattern.slice(0, -1)
-      : normalizedPattern;
-  }
+function cleanPattern(pattern: string) {
+  const normalizedPattern = posix.normalize(pattern);
+  return normalizedPattern.endsWith("/")
+    ? normalizedPattern.slice(0, -1)
+    : normalizedPattern;
+}
 
+function parsePackagesField(packages: string[] = []) {
   const includePatterns = packages
     .filter((pattern) => !pattern.startsWith("!"))
     .map(cleanPattern);
