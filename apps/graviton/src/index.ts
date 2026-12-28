@@ -30,7 +30,7 @@ if (!parsePnpmWorkspaceResult.success) {
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
 
-const { pnpmWorkspace } = parsePnpmWorkspaceResult.data;
+const { pnpmWorkspace, parentDirs } = parsePnpmWorkspaceResult.data;
 
 if (!pnpmWorkspace.packages || pnpmWorkspace.packages.length === 0) {
   log.error("Graviton only works with monorepos.");
@@ -53,6 +53,15 @@ const packageKind = await select({
   initialValue: PACKAGE_KIND_ENUM.LIB,
 });
 if (isCancel(packageKind)) {
+  cancel("Operation canceled.");
+  process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
+}
+
+const parentDir = await select({
+  message: "Where should this package live?",
+  options: parentDirs.map((dir) => ({ value: dir })),
+});
+if (isCancel(parentDir)) {
   cancel("Operation canceled.");
   process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
 }
