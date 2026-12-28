@@ -115,7 +115,7 @@ const packageDir = await text({
   defaultValue: defaultPackageDir,
   initialValue: defaultPackageDir,
   validate: (value) => {
-    if (!value) {
+    if (value === undefined || value.length === 0) {
       // Let empty input fallbacks to defaultValue
       return undefined;
     }
@@ -129,6 +129,7 @@ if (isCancel(packageDir)) {
   cancel("Operation canceled.");
   process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
 }
+log.info(`Package's directory: ${packageDir}`);
 
 log.info("Generating files and directories...");
 const packageDirPath = join(cwd, parentDir, packageDir);
