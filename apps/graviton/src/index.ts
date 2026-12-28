@@ -129,7 +129,6 @@ if (isCancel(packageDir)) {
   cancel("Operation canceled.");
   process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
 }
-log.info(`Package's directory: ${packageDir}`);
 
 log.info("Generating files and directories...");
 const packageDirPath = join(cwd, parentDir, packageDir);
