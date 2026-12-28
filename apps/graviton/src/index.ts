@@ -20,6 +20,7 @@ import {
 } from "@/constants";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
 import { writePackageManifest } from "@/ops/write-package-manifest";
+import { writeTsConfig } from "@/ops/write-ts-config";
 
 const cwd = process.cwd();
 
@@ -147,6 +148,13 @@ const writePackageManifestResult = await writePackageManifest({
 });
 if (!writePackageManifestResult.success) {
   log.error(writePackageManifestResult.error.message);
+  outro("Operation failed.");
+  process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
+}
+
+const writeTsConfigResult = await writeTsConfig({ packageDirPath });
+if (!writeTsConfigResult.success) {
+  log.error(writeTsConfigResult.error.message);
   outro("Operation failed.");
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
