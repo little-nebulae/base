@@ -51,7 +51,7 @@ const packageKind = await select({
       disabled: true,
       hint: "Coming soon",
     },
-  ] as const,
+  ],
   initialValue: PACKAGE_KIND_ENUM.LIB,
 });
 if (isCancel(packageKind)) {
