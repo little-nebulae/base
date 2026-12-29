@@ -39,6 +39,7 @@ export const PackageManifestSchema = type({
   "license?": "string",
   "files?": "string[]",
   type: type.enumerated("commonjs", "module").default("commonjs"),
+  "sideEffects?": "boolean",
   "scripts?": "Record<string, string>",
   "dependencies?": "Record<string, string>",
   "devDependencies?": "Record<string, string>",
