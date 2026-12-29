@@ -38,7 +38,7 @@ export const PackageManifestSchema = type({
   "version?": PackageVersionSchema,
   "license?": "string",
   "files?": "string[]",
-  type: type.enumerated("commonjs", "module").default("commonjs"),
+  "type?": type.enumerated("commonjs", "module"),
   "sideEffects?": "boolean",
   "publishConfig?": {
     _auth: type("string | null").default(null),
