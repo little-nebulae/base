@@ -18,7 +18,7 @@ import {
   PLATFORM_ENUM,
 } from "@/constants";
 import { generateLib } from "@/ops/generate/lib";
-import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
+import { parsePnpmWorkspace } from "@/ops/parse/pnpm-workspace";
 import { PackageNameSchema } from "@/schemas/package-manifest";
 
 const cwd = process.cwd();
