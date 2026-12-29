@@ -17,15 +17,15 @@ const sharedDevDependencies = {
 
 export async function writePackageManifest({
   packageDirPath,
-  name,
+  packageName,
   platform = "neutral",
 }: {
   packageDirPath: string;
-  name: string;
+  packageName: string;
   platform?: Platform;
 }): AsyncResult<void, UnexpectedError> {
   const packageManifest = {
-    name,
+    name: packageName,
     version: "0.1.0",
     license: "MIT",
     type: "module",
