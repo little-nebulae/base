@@ -6,24 +6,36 @@ import { jsonStringifyLosslessly } from "@little-nebulae/json";
 import { nodeWriteFileText } from "@little-nebulae/node-fs";
 import { join } from "node:path";
 
+import type { Platform } from "@/constants";
+
 import { FILE_NAME_ENUM, JSON_SPACE, PACKAGE_NAME_ENUM } from "@/constants";
+
+const sharedDevDependencies = {
+  [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG]: "workspace:*",
+  typescript: "catalog:",
+};
 
 export async function writePackageManifest({
   packageDirPath,
   name,
+  platform = "neutral",
 }: {
   packageDirPath: string;
   name: string;
+  platform?: Platform;
 }): AsyncResult<void, UnexpectedError> {
   const packageManifest = {
     name,
     version: "0.1.0",
     license: "MIT",
     type: "module",
-    devDependencies: {
-      [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG]: "workspace:*",
-      typescript: "catalog:",
-    },
+    devDependencies:
+      platform === "node"
+        ? {
+            ...sharedDevDependencies,
+            "@types/node": "catalog:",
+          }
+        : sharedDevDependencies,
   } satisfies PackageJson;
 
   const path = join(packageDirPath, FILE_NAME_ENUM.PACKAGE_MANIFEST);

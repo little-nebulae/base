@@ -1,3 +1,5 @@
+import type { ValueOf } from "type-fest";
+
 import { constants } from "node:os";
 
 export const PACKAGE_SCOPE = "little-nebulae";
@@ -41,3 +43,10 @@ export const PARENT_DIR_ENUM = {
   APPS: "apps",
   LIBS: "libs",
 };
+
+export const PLATFORM_ENUM = {
+  NEUTRAL: "neutral",
+  BROWSER: "browser",
+  NODE: "node",
+} as const;
+export type Platform = ValueOf<typeof PLATFORM_ENUM>;
