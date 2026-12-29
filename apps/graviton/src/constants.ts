@@ -2,6 +2,11 @@ import type { ValueOf } from "type-fest";
 
 import { constants } from "node:os";
 
+export const GENERATION_KIND_ENUM = {
+  PACKAGE: "package",
+  CONFIG: "config",
+} as const;
+
 export const PACKAGE_SCOPE = "little-nebulae";
 export const PACKAGE_NAME_PREFIX = `@${PACKAGE_SCOPE}/`;
 
