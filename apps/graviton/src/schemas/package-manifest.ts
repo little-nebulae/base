@@ -42,6 +42,9 @@ export const PackageManifestSchema = type({
   "sideEffects?": "boolean",
   "publishConfig?": {
     _auth: type("string | null").default(null),
+    access: type
+      .enumerated(null, "restricted", "public", "private")
+      .default("public"),
   },
   "scripts?": "Record<string, string>",
   "dependencies?": "Record<string, string>",
