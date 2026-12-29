@@ -11,7 +11,8 @@
     "tag": "latest"
   },
   "scripts": {
-    "start": "oxnode ./src/index.ts"
+    "start": "oxnode ./src/index.ts",
+    "try": "oxnode ./src/try.ts"
   },
   "dependencies": {
     "@clack/prompts": "catalog:",
