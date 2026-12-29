@@ -17,6 +17,7 @@
   },
   "scripts": {
     "build": "tsdown",
+    "test": "vitest run",
     "try": "oxnode ./src/try.ts"
   },
   "devDependencies": {
