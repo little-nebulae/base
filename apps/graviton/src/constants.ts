@@ -36,3 +36,8 @@ export const PACKAGE_KIND_ENUM = {
   LIB: "lib",
   WEB_APP: "web",
 } as const;
+
+export const PARENT_DIR_ENUM = {
+  APPS: "apps",
+  LIBS: "libs",
+};

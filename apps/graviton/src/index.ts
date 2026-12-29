@@ -15,6 +15,7 @@ import {
   FILE_NAME_ENUM,
   PACKAGE_KIND_ENUM,
   PACKAGE_NAME_PREFIX,
+  PARENT_DIR_ENUM,
 } from "@/constants";
 import { generateLib } from "@/ops/generate/lib";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
@@ -46,10 +47,10 @@ if (!parsePnpmWorkspaceResult.success) {
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
 
-const { pnpmWorkspace, parentDirs, isValidPackageDir } =
-  parsePnpmWorkspaceResult.data;
+const { parentDirs, isValidPackageDir } = parsePnpmWorkspaceResult.data;
 
-if (!pnpmWorkspace.packages || pnpmWorkspace.packages.length === 0) {
+const [firstParentDir] = parentDirs;
+if (firstParentDir === undefined) {
   log.error("Graviton only works with monorepos.");
   log.info(`Please define your packages in ${FILE_NAME_ENUM.PNPM_WORKSPACE}`);
   outro("Operation failed.");
@@ -98,6 +99,12 @@ if (isCancel(packageName)) {
 const parentDir = await select({
   message: "Where should this package live?",
   options: parentDirs.map((dir) => ({ value: dir })),
+  initialValue:
+    packageKind === "lib" && parentDirs.includes(PARENT_DIR_ENUM.LIBS)
+      ? PARENT_DIR_ENUM.LIBS
+      : packageKind === "web" && parentDirs.includes(PARENT_DIR_ENUM.APPS)
+        ? PARENT_DIR_ENUM.APPS
+        : firstParentDir,
 });
 if (isCancel(parentDir)) {
   cancel("Operation canceled.");
