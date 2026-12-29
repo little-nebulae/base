@@ -19,26 +19,9 @@ export async function writePackageManifest({
     name,
     version: "0.1.0",
     license: "MIT",
-    files: ["dist"],
     type: "module",
-    sideEffects: false,
-    exports: {
-      ".": "./dist/index.js",
-      [`./${FILE_NAME_ENUM.PACKAGE_MANIFEST}`]: `./${FILE_NAME_ENUM.PACKAGE_MANIFEST}`,
-    },
-    publishConfig: {
-      access: "public",
-      tag: "latest",
-    },
-    scripts: {
-      build: "tsdown",
-    },
     devDependencies: {
-      "@arethetypeswrong/core": "catalog:",
-      [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TSDOWN_CONFIG]: "workspace:*",
       [PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG]: "workspace:*",
-      publint: "catalog:",
-      tsdown: "catalog:",
       typescript: "catalog:",
     },
   } satisfies PackageJson;

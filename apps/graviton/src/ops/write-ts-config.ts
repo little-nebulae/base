@@ -23,7 +23,7 @@ export async function writeTsConfig({
         "@/*": [`./${DIR_NAME_ENUM.SRC}/*`],
       },
     },
-    include: [`${DIR_NAME_ENUM.SRC}/**/*`, FILE_NAME_ENUM.TSDOWN_CONFIG],
+    include: [`${DIR_NAME_ENUM.SRC}/**/*`],
   } satisfies TsConfigJson;
 
   const path = join(packageDirPath, FILE_NAME_ENUM.TS_CONFIG);
