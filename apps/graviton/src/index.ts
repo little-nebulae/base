@@ -8,7 +8,6 @@ import {
   text,
 } from "@clack/prompts";
 import { join, posix } from "node:path";
-import validate from "validate-npm-package-name";
 
 import {
   EXIT_CODE_ENUM,
@@ -20,6 +19,7 @@ import {
 } from "@/constants";
 import { generateLib } from "@/ops/generate/lib";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
+import { PackageNameSchema } from "@/schemas/package-manifest";
 
 const cwd = process.cwd();
 
@@ -79,18 +79,7 @@ if (isCancel(packageKind)) {
 const packageName = await text({
   message: "What is the package's name?",
   initialValue: PACKAGE_NAME_PREFIX,
-  validate: (value) => {
-    if (value === undefined) {
-      return "Package's name must be defined";
-    }
-    const { validForNewPackages, errors, warnings } = validate(value);
-    if (validForNewPackages) {
-      return undefined;
-    }
-    const errorMessage = errors?.join("\n") ?? "";
-    const warningMessage = warnings?.join("\n") ?? "";
-    return errorMessage + warningMessage;
-  },
+  validate: PackageNameSchema,
 });
 if (isCancel(packageName)) {
   cancel("Operation canceled.");
