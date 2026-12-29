@@ -41,12 +41,10 @@ export const PackageManifestSchema = type({
   "type?": type.enumerated("commonjs", "module"),
   "sideEffects?": "boolean",
   "publishConfig?": {
-    _auth: type("string | null").default(null),
-    access: type
-      .enumerated(null, "restricted", "public", "private")
-      .default("public"),
-    all: type("boolean").default(false),
-    "allow-directory": type.enumerated("all", "none", "root").default("all"),
+    "_auth?": type("string | null"),
+    "access?": type.enumerated(null, "restricted", "public", "private"),
+    "all?": type("boolean"),
+    "allow-directory?": type.enumerated("all", "none", "root"),
   },
   "scripts?": "Record<string, string>",
   "dependencies?": "Record<string, string>",
