@@ -8,8 +8,8 @@ import { join } from "node:path";
 import type { Platform } from "@/constants";
 
 import { DIR_NAME_ENUM } from "@/constants";
-import { writePackageManifest } from "@/ops/write-package-manifest";
-import { writeTsConfig } from "@/ops/write-ts-config";
+import { writePackageManifest } from "@/ops/write/package-manifest";
+import { writeTsConfig } from "@/ops/write/ts-config";
 
 export async function generateLib({
   packageDirPath,
