@@ -36,4 +36,8 @@ const PackageVersionSchema = type("string").narrow((version) =>
 export const PackageManifestSchema = type({
   "name?": PackageNameSchema,
   "version?": PackageVersionSchema,
+  "files?": "string[]",
+  "scripts?": "Record<string, string>",
+  "dependencies?": "Record<string, string>",
+  "devDependencies?": "Record<string, string>",
 });
