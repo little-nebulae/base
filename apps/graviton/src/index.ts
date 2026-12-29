@@ -16,6 +16,7 @@ import {
   PACKAGE_KIND_ENUM,
   PACKAGE_NAME_PREFIX,
   PARENT_DIR_ENUM,
+  PLATFORM_ENUM,
 } from "@/constants";
 import { generateLib } from "@/ops/generate/lib";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
@@ -134,10 +135,27 @@ if (isCancel(packageDir)) {
   process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
 }
 
+const platform = await select({
+  message: "Where will the code run?",
+  options: [
+    { value: PLATFORM_ENUM.NEUTRAL, label: "Anywhere" },
+    { value: PLATFORM_ENUM.NODE, label: "In Node.js" },
+    { value: PLATFORM_ENUM.BROWSER, label: "In browsers" },
+  ],
+});
+if (isCancel(platform)) {
+  cancel("Operation canceled.");
+  process.exit(EXIT_CODE_ENUM.FAILURE.INTERRUPTED);
+}
+
 log.info("Generating files and directories...");
 const packageDirPath = join(cwd, parentDir, packageDir);
 
-const generateLibResult = await generateLib({ packageDirPath, packageName });
+const generateLibResult = await generateLib({
+  packageDirPath,
+  packageName,
+  platform,
+});
 if (!generateLibResult.success) {
   log.error(generateLibResult.error.message);
   outro("Operation failed.");
