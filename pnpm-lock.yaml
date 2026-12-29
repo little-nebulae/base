@@ -281,6 +281,9 @@ importers:
       validate-npm-package-name:
         specifier: 8.0.0
         version: 8.0.0
+      verkit:
+        specifier: 0.5.0
+        version: 0.5.0
     devDependencies:
       '@little-nebulae/tsdown-config':
         specifier: workspace:*

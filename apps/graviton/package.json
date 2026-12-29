@@ -25,7 +25,8 @@
     "@little-nebulae/yaml": "workspace:*",
     "arktype": "catalog:",
     "picomatch": "catalog:",
-    "validate-npm-package-name": "8.0.0"
+    "validate-npm-package-name": "8.0.0",
+    "verkit": "0.5.0"
   },
   "devDependencies": {
     "@little-nebulae/tsdown-config": "workspace:*",

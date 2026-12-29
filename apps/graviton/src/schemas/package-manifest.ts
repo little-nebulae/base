@@ -1,5 +1,6 @@
 import { type } from "arktype";
 import validate from "validate-npm-package-name";
+import { isValid } from "verkit";
 
 export const PackageNameSchema = type("string").narrow((name, context) => {
   const { validForNewPackages, errors, warnings } = validate(name);
@@ -28,6 +29,11 @@ export const PackageNameSchema = type("string").narrow((name, context) => {
   return false;
 });
 
+const PackageVersionSchema = type("string").narrow((version) =>
+  isValid(version, { loose: false }),
+);
+
 export const PackageManifestSchema = type({
   "name?": PackageNameSchema,
+  "version?": PackageVersionSchema,
 });
