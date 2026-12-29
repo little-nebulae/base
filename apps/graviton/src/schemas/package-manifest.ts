@@ -41,3 +41,4 @@ export const PackageManifestSchema = type({
   "dependencies?": "Record<string, string>",
   "devDependencies?": "Record<string, string>",
 });
+export type PackageManifest = typeof PackageManifestSchema.infer;
