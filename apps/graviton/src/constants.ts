@@ -42,7 +42,7 @@ export const PACKAGE_KIND_ENUM = {
 export const PARENT_DIR_ENUM = {
   APPS: "apps",
   LIBS: "libs",
-};
+} as const;
 
 export const PLATFORM_ENUM = {
   NEUTRAL: "neutral",
