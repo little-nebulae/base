@@ -1,10 +1,7 @@
 {
-  "extends": "@little-nebulae/typescript-config/base.json",
-  "compilerOptions": {
-    "types": ["node"],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  },
-  "include": ["src/**/*", "tsdown.config.ts"]
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.configs.json" },
+    { "path": "./tsconfig.src.json" }
+  ]
 }

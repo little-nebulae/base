@@ -1,3 +1,3 @@
 import { createLibConfig } from "@little-nebulae/tsdown-config";
 
-export default createLibConfig({ tsconfig: "./tsconfig.build.json" });
+export default createLibConfig({ tsconfig: "./tsconfig.src.json" });
