@@ -5,6 +5,8 @@ import { makeDirRecursively } from "@little-nebulae/node-fs";
 import { createSuccess } from "@little-nebulae/result";
 import { join } from "node:path";
 
+import type { Platform } from "@/constants";
+
 import { DIR_NAME_ENUM } from "@/constants";
 import { writePackageManifest } from "@/ops/write-package-manifest";
 import { writeTsConfig } from "@/ops/write-ts-config";
@@ -12,9 +14,11 @@ import { writeTsConfig } from "@/ops/write-ts-config";
 export async function generateLib({
   packageDirPath,
   packageName,
+  platform,
 }: {
   packageDirPath: string;
   packageName: string;
+  platform: Platform;
 }): AsyncResult<void, UnexpectedError> {
   const makeSrcResult = await makeDirRecursively({
     path: join(packageDirPath, DIR_NAME_ENUM.SRC),
@@ -25,13 +29,14 @@ export async function generateLib({
 
   const writePackageManifestResult = await writePackageManifest({
     packageDirPath,
-    name: packageName,
+    packageName,
+    platform,
   });
   if (!writePackageManifestResult.success) {
     return writePackageManifestResult;
   }
 
-  const writeTsConfigResult = await writeTsConfig({ packageDirPath });
+  const writeTsConfigResult = await writeTsConfig({ packageDirPath, platform });
   if (!writeTsConfigResult.success) {
     return writeTsConfigResult;
   }
