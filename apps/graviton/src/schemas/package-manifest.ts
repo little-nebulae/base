@@ -45,6 +45,7 @@ export const PackageManifestSchema = type({
     access: type
       .enumerated(null, "restricted", "public", "private")
       .default("public"),
+    all: type("boolean").default(false),
   },
   "scripts?": "Record<string, string>",
   "dependencies?": "Record<string, string>",
