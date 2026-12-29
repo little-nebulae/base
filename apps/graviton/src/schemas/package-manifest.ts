@@ -47,6 +47,7 @@ export const PackageManifestSchema = type({
     "allow-directory?": type.enumerated("all", "none", "root"),
     "allow-file?": type.enumerated("all", "none", "root"),
     "allow-git?": type.enumerated("all", "none", "root"),
+    "allow-remote?": type.enumerated("all", "none", "root"),
   },
   "scripts?": "Record<string, string>",
   "dependencies?": "Record<string, string>",
