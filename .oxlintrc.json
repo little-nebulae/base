@@ -22,6 +22,7 @@
   },
   "rules": {
     "require-await": "off",
+    "max-lines-per-function": "off",
     "no-shadow": "error",
     "import/max-dependencies": "off",
     "import/consistent-type-specifier-style": "error",
