@@ -21,10 +21,10 @@ const sharedCompilerOptions = {
 
 export async function writeTsConfig({
   packageDirPath,
-  platform = "neutral",
+  platform,
 }: {
   packageDirPath: string;
-  platform?: Platform;
+  platform: Platform;
 }) {
   const tsConfig = {
     extends: `${PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG}/base.json`,

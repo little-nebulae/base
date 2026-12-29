@@ -18,11 +18,11 @@ const sharedDevDependencies = {
 export async function writePackageManifest({
   packageDirPath,
   packageName,
-  platform = "neutral",
+  platform,
 }: {
   packageDirPath: string;
   packageName: string;
-  platform?: Platform;
+  platform: Platform;
 }): AsyncResult<void, UnexpectedError> {
   const packageManifest = {
     name: packageName,
