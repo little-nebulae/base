@@ -27,3 +27,7 @@ export const PackageNameSchema = type("string").narrow((name, context) => {
   }
   return false;
 });
+
+export const PackageManifestSchema = type({
+  "name?": PackageNameSchema,
+});
