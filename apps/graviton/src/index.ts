@@ -7,20 +7,17 @@ import {
   select,
   text,
 } from "@clack/prompts";
-import { makeDirRecursively } from "@little-nebulae/node-fs";
 import { join, posix } from "node:path";
 import validate from "validate-npm-package-name";
 
 import {
-  DIR_NAME_ENUM,
   EXIT_CODE_ENUM,
   FILE_NAME_ENUM,
   PACKAGE_KIND_ENUM,
   PACKAGE_NAME_PREFIX,
 } from "@/constants";
+import { generateLib } from "@/ops/generate/lib";
 import { parsePnpmWorkspace } from "@/ops/parse-pnpm-workspace";
-import { writePackageManifest } from "@/ops/write-package-manifest";
-import { writeTsConfig } from "@/ops/write-ts-config";
 
 const cwd = process.cwd();
 
@@ -133,28 +130,9 @@ if (isCancel(packageDir)) {
 log.info("Generating files and directories...");
 const packageDirPath = join(cwd, parentDir, packageDir);
 
-const makeSrcResult = await makeDirRecursively({
-  path: join(packageDirPath, DIR_NAME_ENUM.SRC),
-});
-if (!makeSrcResult.success) {
-  log.error(makeSrcResult.error.message);
-  outro("Operation failed.");
-  process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
-}
-
-const writePackageManifestResult = await writePackageManifest({
-  packageDirPath,
-  name: packageName,
-});
-if (!writePackageManifestResult.success) {
-  log.error(writePackageManifestResult.error.message);
-  outro("Operation failed.");
-  process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
-}
-
-const writeTsConfigResult = await writeTsConfig({ packageDirPath });
-if (!writeTsConfigResult.success) {
-  log.error(writeTsConfigResult.error.message);
+const generateLibResult = await generateLib({ packageDirPath, packageName });
+if (!generateLibResult.success) {
+  log.error(generateLibResult.error.message);
   outro("Operation failed.");
   process.exit(EXIT_CODE_ENUM.FAILURE.DEFAULT);
 }
