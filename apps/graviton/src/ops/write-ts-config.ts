@@ -4,6 +4,8 @@ import { jsonStringifyLosslessly } from "@little-nebulae/json";
 import { nodeWriteFileText } from "@little-nebulae/node-fs";
 import { join } from "node:path";
 
+import type { Platform } from "@/constants";
+
 import {
   DIR_NAME_ENUM,
   FILE_NAME_ENUM,
@@ -11,18 +13,27 @@ import {
   PACKAGE_NAME_ENUM,
 } from "@/constants";
 
+const sharedCompilerOptions = {
+  paths: {
+    "@/*": [`./${DIR_NAME_ENUM.SRC}/*`],
+  },
+};
+
 export async function writeTsConfig({
   packageDirPath,
+  platform = "neutral",
 }: {
   packageDirPath: string;
+  platform?: Platform;
 }) {
   const tsConfig = {
     extends: `${PACKAGE_NAME_ENUM.LITTLE_NEBULAE.TS_CONFIG}/base.json`,
-    compilerOptions: {
-      paths: {
-        "@/*": [`./${DIR_NAME_ENUM.SRC}/*`],
-      },
-    },
+    compilerOptions:
+      platform === "node"
+        ? { ...sharedCompilerOptions, types: ["node"] }
+        : platform === "browser"
+          ? { ...sharedCompilerOptions, lib: ["ESNext", "DOM"] }
+          : sharedCompilerOptions,
     include: [`${DIR_NAME_ENUM.SRC}/**/*`],
   } satisfies TsConfigJson;
 
