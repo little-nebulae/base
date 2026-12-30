@@ -3,6 +3,7 @@
   "extends": ["../../.oxlintrc.json"],
   "plugins": ["react", "react-perf"],
   "rules": {
-    "react/react-in-jsx-scope": "off"
+    "react/react-in-jsx-scope": "off",
+    "react-perf/jsx-no-jsx-as-prop": "off"
   }
 }
