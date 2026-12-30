@@ -1,14 +1,10 @@
 import type { ErrorComponentProps } from "@tanstack/react-router";
-import type { FallbackProps } from "react-error-boundary";
 
 import { Link } from "@tanstack/react-router";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 
-export function DefaultErrorPage({
-  error,
-  reset,
-}: ErrorComponentProps<FallbackProps["error"]>) {
+export function DefaultErrorPage({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-svh w-full items-center justify-center p-6">
       <div className="flex w-full max-w-md flex-col gap-6">
