@@ -9,11 +9,13 @@
   },
   "devDependencies": {
     "@little-nebulae/typescript-config": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "oxc-transform-react": "catalog:",
+    "tailwindcss": "catalog:",
     "type-fest": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"
