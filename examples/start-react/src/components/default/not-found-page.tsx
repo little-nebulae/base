@@ -7,8 +7,8 @@ export function DefaultNotFoundPage() {
           Page not found
         </h1>
         <p className="mt-4 text-base text-muted-foreground">
-          Sorry, we couldn't find the page you're looking for. It might have
-          been moved or doesn't exist.
+          Sorry, we {"couldn't"} find the page {"you're"} looking for. It might
+          have been moved or {"doesn't"} exist.
         </p>
       </div>
     </div>
