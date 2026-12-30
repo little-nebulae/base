@@ -29,6 +29,7 @@
     "import/no-cycle": "error",
     "import/no-duplicates": "error",
     "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/consistent-return": "off",
     "typescript/consistent-type-exports": "error",
     "typescript/consistent-type-imports": "error",
     "typescript/promise-function-async": "error",
