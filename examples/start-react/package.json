@@ -2,7 +2,8 @@
   "name": "@little-nebulae/start-react",
   "type": "module",
   "scripts": {
-    "dev": "vite dev"
+    "dev": "vite dev",
+    "ui:add": "shadcn add"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
