@@ -12,7 +12,8 @@
     "check": "pnpm run lint && pnpm run fmt:check",
     "fix": "pnpm run lint:fix && pnpm run fmt",
     "test": "turbo run test",
-    "gvt": "OXC_TSCONFIG_PATH=./apps/graviton/tsconfig.json oxnode ./apps/graviton/src/index.ts"
+    "gvt": "OXC_TSCONFIG_PATH=./apps/graviton/tsconfig.json oxnode ./apps/graviton/src/index.ts",
+    "start-react:dev": "pnpm --filter @little-nebulae/start-react run dev"
   },
   "devDependencies": {
     "@oxc-node/cli": "catalog:",

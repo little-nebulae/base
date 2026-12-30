@@ -1,6 +1,9 @@
 {
   "name": "@little-nebulae/start-react",
   "type": "module",
+  "scripts": {
+    "dev": "vite dev"
+  },
   "dependencies": {
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
