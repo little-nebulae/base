@@ -12,7 +12,6 @@ function HomePage() {
     <div className="typeset flex h-full flex-col items-center justify-center gap-y-3">
       <h1>Welcome home!</h1>
       <Button
-        // oxlint-disable-next-line react-perf/jsx-no-new-function-as-prop
         onClick={() => {
           toast.add({
             type: "success",

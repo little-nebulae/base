@@ -1,9 +1,9 @@
 {
   "$schema": "../../node_modules/oxlint/configuration_schema.json",
   "extends": ["../../.oxlintrc.json"],
-  "plugins": ["react", "react-perf"],
+  "plugins": ["react"],
   "rules": {
     "react/react-in-jsx-scope": "off",
-    "react-perf/jsx-no-jsx-as-prop": "off"
+    "react/jsx-no-constructed-context-values": "off"
   }
 }
