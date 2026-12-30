@@ -101,6 +101,7 @@ function ToastDescription({
 
 function ToastAction({
   className,
+  // oxlint-disable-next-line react/no-object-type-as-default-prop
   render = <Button variant="outline" size="sm" />,
   ...props
 }: ToastPrimitive.Action.Props) {
@@ -117,6 +118,7 @@ function ToastAction({
 function ToastClose({
   className,
   children,
+  // oxlint-disable-next-line react/no-object-type-as-default-prop
   render = <Button variant="ghost" size="icon-sm" />,
   ...props
 }: ToastPrimitive.Close.Props) {
