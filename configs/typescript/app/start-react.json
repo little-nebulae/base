@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../browser.json",
+  "compilerOptions": {
+    "types": ["node", "react", "react-dom", "type-fest", "vite/client"],
+    "jsx": "react-jsx"
+  }
+}
