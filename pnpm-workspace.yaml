@@ -6,6 +6,7 @@ packages:
   - examples/*
   - configs/*
   - libs/*
+  - libs-drizzle/*
   - libs-node/*
   - templates/*
 catalog:
