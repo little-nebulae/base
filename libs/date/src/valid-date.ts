@@ -1,4 +1,4 @@
-import type { Timestamp } from "@/types";
+import type { DateTimeString, Timestamp } from "@/types";
 
 export class ValidDate extends Date {
   constructor(value: number | string | Date = new Date()) {
@@ -13,5 +13,10 @@ export class ValidDate extends Date {
   static override now(): Timestamp {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     return super.now() as Timestamp;
+  }
+
+  override toISOString(): DateTimeString {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return super.toISOString() as DateTimeString;
   }
 }
