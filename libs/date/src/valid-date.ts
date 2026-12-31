@@ -1,3 +1,5 @@
+import type { Timestamp } from "@/types";
+
 export class ValidDate extends Date {
   constructor(value: number | string | Date = new Date()) {
     const date = new Date(value);
@@ -6,5 +8,10 @@ export class ValidDate extends Date {
       throw new Error("Invalid Date");
     }
     super(date);
+  }
+
+  static override now(): Timestamp {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return super.now() as Timestamp;
   }
 }
