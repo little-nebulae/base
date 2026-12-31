@@ -6,7 +6,6 @@ import { createIdColumn, timestamps } from "@little-nebulae/drizzle-sqlite";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export type UserId = Tagged<Uuid<"7">, "UserId">;
-
 export const userTable = sqliteTable("users", {
   id: createIdColumn<UserId>(),
   name: text("name").notNull(),
@@ -15,9 +14,6 @@ export const userTable = sqliteTable("users", {
   image: text("image"),
   ...timestamps,
 });
-export type InsertedUser = typeof userTable.$inferInsert;
-export type SelectedUser = typeof userTable.$inferSelect;
-
 export const userId = text("user_id")
   .notNull()
   .$type<UserId>()
@@ -38,8 +34,6 @@ export const sessionTable = sqliteTable(
   },
   (table) => [index("sessions_user_id_idx").on(table.userId)],
 );
-export type InsertedSession = typeof sessionTable.$inferInsert;
-export type SelectedSession = typeof sessionTable.$inferSelect;
 
 export const accountTable = sqliteTable(
   "accounts",
@@ -63,8 +57,6 @@ export const accountTable = sqliteTable(
   },
   (table) => [index("accounts_user_id_idx").on(table.userId)],
 );
-export type InsertedAccount = typeof accountTable.$inferInsert;
-export type SelectedAccount = typeof accountTable.$inferSelect;
 
 export const verificationTable = sqliteTable(
   "verifications",
@@ -79,5 +71,3 @@ export const verificationTable = sqliteTable(
   },
   (table) => [index("verifications_identifier_idx").on(table.identifier)],
 );
-export type InsertedVerification = typeof verificationTable.$inferInsert;
-export type SelectedVerification = typeof verificationTable.$inferSelect;
