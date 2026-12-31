@@ -15,6 +15,15 @@ export class ValidDate extends Date {
     return super.now() as Timestamp;
   }
 
+  static override parse(dateString: string): Timestamp {
+    const timestamp = super.parse(dateString);
+    if (Number.isNaN(timestamp)) {
+      throw new RangeError("Invalid Date");
+    }
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return timestamp as Timestamp;
+  }
+
   override toISOString(): DateTimeString {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     return super.toISOString() as DateTimeString;
