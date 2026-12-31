@@ -1,3 +1,5 @@
+// oxlint-disable typescript/no-unsafe-type-assertion
+
 import type { DateTimeString, Timestamp } from "@/types";
 
 export class ValidDate extends Date {
@@ -11,7 +13,6 @@ export class ValidDate extends Date {
   }
 
   static override now(): Timestamp {
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     return super.now() as Timestamp;
   }
 
@@ -20,12 +21,10 @@ export class ValidDate extends Date {
     if (Number.isNaN(timestamp)) {
       throw new RangeError("Invalid Date");
     }
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     return timestamp as Timestamp;
   }
 
   override toISOString(): DateTimeString {
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     return super.toISOString() as DateTimeString;
   }
 }
