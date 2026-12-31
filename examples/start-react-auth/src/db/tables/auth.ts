@@ -1,11 +1,10 @@
 import type { ValidDate } from "@little-nebulae/date";
-import type { Uuid } from "@little-nebulae/uuid";
-import type { Tagged } from "type-fest";
 
 import { createIdColumn, timestamps } from "@little-nebulae/drizzle-sqlite";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-export type UserId = Tagged<Uuid<"7">, "UserId">;
+import type { UserId } from "@/db/types/ids";
+
 export const userTable = sqliteTable("users", {
   id: createIdColumn<UserId>(),
   name: text("name").notNull(),
