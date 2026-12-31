@@ -1,0 +1,40 @@
+{
+  "name": "@little-nebulae/drizzle-sqlite",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "scripts": {
+    "build": "tsdown"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "catalog:",
+    "@little-nebulae/date": "workspace:*",
+    "@little-nebulae/tsdown-config": "workspace:*",
+    "@little-nebulae/typescript-config": "workspace:*",
+    "@little-nebulae/uuid": "workspace:*",
+    "@types/node": "catalog:",
+    "drizzle-orm": "catalog:",
+    "publint": "catalog:",
+    "tsdown": "catalog:",
+    "type-fest": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@little-nebulae/date": "workspace:*",
+    "@little-nebulae/uuid": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "type-fest": "catalog:"
+  }
+}
