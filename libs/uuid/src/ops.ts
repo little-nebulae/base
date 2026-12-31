@@ -1,6 +1,10 @@
-import { v4, v7 } from "uuid";
+import { v4, v7, validate } from "uuid";
 
 import type { Uuid } from "@/types";
+
+export function isUuid(text: string): text is Uuid {
+  return validate(text);
+}
 
 export function generateUuidV4() {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
