@@ -3,7 +3,7 @@ import type { ValidDate } from "@little-nebulae/date";
 import { createIdColumn, timestamps } from "@little-nebulae/drizzle-sqlite";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-import type { UserId } from "@/db/types/ids";
+import type { SessionId, UserId } from "@/db/types/ids";
 
 export const userTable = sqliteTable("users", {
   id: createIdColumn<UserId>(),
@@ -21,7 +21,7 @@ export const userId = text("user_id")
 export const sessionTable = sqliteTable(
   "sessions",
   {
-    id: createIdColumn(),
+    id: createIdColumn<SessionId>(),
     userId,
     token: text("token").notNull().unique(),
     expiresAt: integer("expires_at", { mode: "timestamp_ms" })
