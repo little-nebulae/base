@@ -27,7 +27,7 @@ catalog:
   bingo: 0.18.2
   class-variance-authority: 0.7.1
   cn: 0.5.2
-  lucide-react: 1.96.0
+  lucide-react: 1.97.0
   oxc-transform-react: 0.164.0
   picomatch: 4.0.7
   publint: 0.3.25
