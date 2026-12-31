@@ -25,7 +25,7 @@ export const accountTable = sqliteTable(
     password: text("password"),
     ...timestamps,
   },
-  (table) => [index("account_userId_index").on(table.userId)],
+  (table) => [index("accounts_user_id_idx").on(table.userId)],
 );
 
 export type InsertedAccount = typeof accountTable.$inferInsert;

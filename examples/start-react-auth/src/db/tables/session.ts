@@ -18,7 +18,7 @@ export const sessionTable = sqliteTable(
     userAgent: text("user_agent"),
     ...timestamps,
   },
-  (table) => [index("session_userId_index").on(table.userId)],
+  (table) => [index("sessions_user_id_idx").on(table.userId)],
 );
 
 export type InsertedSession = typeof sessionTable.$inferInsert;

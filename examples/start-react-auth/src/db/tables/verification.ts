@@ -14,7 +14,7 @@ export const verificationTable = sqliteTable(
       .$type<ValidDate>(),
     ...timestamps,
   },
-  (table) => [index("verification_identifier_index").on(table.identifier)],
+  (table) => [index("verifications_identifier_idx").on(table.identifier)],
 );
 
 export type InsertedVerification = typeof verificationTable.$inferInsert;
