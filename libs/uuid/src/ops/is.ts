@@ -9,3 +9,7 @@ export function isUuid(text: string): text is Uuid {
 export function isUuidV4(text: string): text is Uuid<"4"> {
   return validate(text) && version(text) === 4;
 }
+
+export function isUuidV7(text: string): text is Uuid<"7"> {
+  return validate(text) && version(text) === 7;
+}
