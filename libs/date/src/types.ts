@@ -1,5 +1,5 @@
 import type { Tagged } from "type-fest";
 
-export type IsoString = Tagged<string, "IsoString">;
+export type DateTimeString = Tagged<string, "DateTimeString">;
 
 export type EpochMs = Tagged<number, "EpochMs">;
