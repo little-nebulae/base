@@ -543,6 +543,15 @@ importers:
       '@fontsource-variable/geist-mono':
         specifier: 'catalog:'
         version: 6.0.1
+      '@little-nebulae/date':
+        specifier: workspace:*
+        version: link:../../libs/date
+      '@little-nebulae/drizzle-sqlite':
+        specifier: workspace:*
+        version: link:../../libs-drizzle/sqlite
+      '@little-nebulae/uuid':
+        specifier: workspace:*
+        version: link:../../libs/uuid
       '@tanstack/react-router':
         specifier: 'catalog:'
         version: 1.172.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -555,6 +564,9 @@ importers:
       cn:
         specifier: 'catalog:'
         version: 0.5.2
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.6(@opentelemetry/api@1.9.1)(arktype@3.0.11)(zod@4.6.7)
       lucide-react:
         specifier: 'catalog:'
         version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
