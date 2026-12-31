@@ -17,3 +17,8 @@ export const userTable = sqliteTable("users", {
 
 export type InsertedUser = typeof userTable.$inferInsert;
 export type SelectedUser = typeof userTable.$inferSelect;
+
+export const userId = text("user_id")
+  .notNull()
+  .$type<UserId>()
+  .references(() => userTable.id, { onDelete: "cascade" });
