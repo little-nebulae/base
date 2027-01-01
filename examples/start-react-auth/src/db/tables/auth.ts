@@ -15,6 +15,9 @@ export const userTable = sqliteTable("users", {
   image: text("image"),
   ...timestamps,
 });
+export type InsertedUser = typeof userTable.$inferInsert;
+export type SelectedUser = typeof userTable.$inferSelect;
+
 export const userId = text("user_id")
   .notNull()
   .$type<UserId>()
