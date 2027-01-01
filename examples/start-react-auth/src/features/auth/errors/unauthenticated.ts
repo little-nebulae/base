@@ -1,0 +1,2 @@
+export const UNAUTHENTICATED_ERROR_CODE = "UNAUTHENTICATED_ERROR";
+export type UnauthenticatedErrorCode = typeof UNAUTHENTICATED_ERROR_CODE;
