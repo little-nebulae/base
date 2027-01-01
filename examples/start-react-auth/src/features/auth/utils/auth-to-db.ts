@@ -4,9 +4,7 @@ import type { SelectedSession, SelectedUser } from "@/db/tables/auth";
 import type { SessionId, UserId } from "@/db/types/ids";
 import type { authServer } from "@/features/auth/server";
 
-export function authToDbUser(
-  user: typeof authServer.$Infer.Session.user,
-): SelectedUser {
+export function authToDbUser(user: typeof authServer.$Infer.Session.user) {
   const { id, image = null, createdAt, updatedAt } = user;
 
   return {
@@ -16,12 +14,12 @@ export function authToDbUser(
     image,
     createdAt: new ValidDate(createdAt),
     updatedAt: new ValidDate(updatedAt),
-  };
+  } satisfies SelectedUser;
 }
 
 export function authToDbSession(
   session: typeof authServer.$Infer.Session.session,
-): SelectedSession {
+) {
   const {
     id,
     userId,
@@ -44,7 +42,7 @@ export function authToDbSession(
     userAgent,
     createdAt: new ValidDate(createdAt),
     updatedAt: new ValidDate(updatedAt),
-  };
+  } satisfies SelectedSession;
 }
 
 export function authToDbSessionData({
