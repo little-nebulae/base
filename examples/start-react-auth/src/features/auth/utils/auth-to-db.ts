@@ -46,3 +46,10 @@ export function authToDbSession(
     updatedAt: new ValidDate(updatedAt),
   };
 }
+
+export function authToDbSessionData({
+  session,
+  user,
+}: typeof authServer.$Infer.Session) {
+  return { session: authToDbSession(session), user: authToDbUser(user) };
+}
