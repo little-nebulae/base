@@ -7,13 +7,15 @@ import type { authServer } from "@/features/auth/server";
 export function authToDbUser(
   user: typeof authServer.$Infer.Session.user,
 ): SelectedUser {
+  const { id, image = null, createdAt, updatedAt } = user;
+
   return {
     ...user,
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    id: user.id as UserId,
-    image: user.image ?? null,
-    createdAt: new ValidDate(user.createdAt),
-    updatedAt: new ValidDate(user.updatedAt),
+    id: id as UserId,
+    image,
+    createdAt: new ValidDate(createdAt),
+    updatedAt: new ValidDate(updatedAt),
   };
 }
 
