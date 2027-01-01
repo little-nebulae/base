@@ -9,23 +9,28 @@ import type { SQLiteTimestampBuilder } from "drizzle-orm/sqlite-core";
 import { ValidDate } from "@little-nebulae/date";
 import { integer } from "drizzle-orm/sqlite-core";
 
+export function createTimestamp(
+  name: string,
+): $Type<SQLiteTimestampBuilder, ValidDate> {
+  const timestamp = integer(name, { mode: "timestamp_ms" }).$type<ValidDate>();
+  return timestamp;
+}
+
 export const timestamps: {
   createdAt: HasRuntimeDefault<
-    HasDefault<$Type<NotNull<SQLiteTimestampBuilder>, ValidDate>>
+    HasDefault<NotNull<$Type<SQLiteTimestampBuilder, ValidDate>>>
   >;
   updatedAt: HasDefault<
     HasRuntimeDefault<
-      HasDefault<$Type<NotNull<SQLiteTimestampBuilder>, ValidDate>>
+      HasDefault<NotNull<$Type<SQLiteTimestampBuilder, ValidDate>>>
     >
   >;
 } = {
-  createdAt: integer("created_at", { mode: "timestamp_ms" })
+  createdAt: createTimestamp("created_at")
     .notNull()
-    .$type<ValidDate>()
     .$defaultFn(() => new ValidDate()),
-  updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+  updatedAt: createTimestamp("updated_at")
     .notNull()
-    .$type<ValidDate>()
     .$defaultFn(() => new ValidDate())
     .$onUpdateFn(() => new ValidDate()),
 };
