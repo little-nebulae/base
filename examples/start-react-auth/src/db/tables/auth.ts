@@ -57,6 +57,8 @@ export const accountTable = sqliteTable(
   },
   (table) => [index("accounts_user_id_idx").on(table.userId)],
 );
+export type InsertedAccount = typeof accountTable.$inferInsert;
+export type SelectedAccount = typeof accountTable.$inferSelect;
 
 export const verificationTable = sqliteTable(
   "verifications",
