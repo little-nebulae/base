@@ -1,5 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "@little-nebulae/typescript-config/node.json",
-  "include": ["vite.config.ts"]
+  "include": ["drizzle.config.ts", "vite.config.ts"]
 }

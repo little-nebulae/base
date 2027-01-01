@@ -66,5 +66,7 @@ permissions:
     skills: false
   arktype:
     skills: false
+  drizzle-kit:
+    skills: false
   tsdown:
     skills: false
