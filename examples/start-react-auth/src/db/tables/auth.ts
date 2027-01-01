@@ -1,6 +1,8 @@
-import type { ValidDate } from "@little-nebulae/date";
-
-import { id, timestamps } from "@little-nebulae/drizzle-sqlite";
+import {
+  createTimestamp,
+  id,
+  timestamps,
+} from "@little-nebulae/drizzle-sqlite";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 import type { SessionId, UserId } from "@/db/types/ids";
@@ -24,9 +26,7 @@ export const sessionTable = sqliteTable(
     id: id.$type<SessionId>(),
     userId,
     token: text("token").notNull().unique(),
-    expiresAt: integer("expires_at", { mode: "timestamp_ms" })
-      .notNull()
-      .$type<ValidDate>(),
+    expiresAt: createTimestamp("expires_at").notNull(),
     ipAddress: text("ip_address"),
     userAgent: text("user_agent"),
     ...timestamps,
@@ -43,12 +43,8 @@ export const accountTable = sqliteTable(
     providerId: text("provider_id").notNull(),
     accessToken: text("access_token"),
     refreshToken: text("refresh_token"),
-    accessTokenExpiresAt: integer("access_token_expires_at", {
-      mode: "timestamp_ms",
-    }).$type<ValidDate>(),
-    refreshTokenExpiresAt: integer("refresh_token_expires_at", {
-      mode: "timestamp_ms",
-    }).$type<ValidDate>(),
+    accessTokenExpiresAt: createTimestamp("access_token_expires_at"),
+    refreshTokenExpiresAt: createTimestamp("refresh_token_expires_at"),
     scope: text("scope"),
     idToken: text("id_token"),
     password: text("password"),
@@ -63,9 +59,7 @@ export const verificationTable = sqliteTable(
     id,
     identifier: text("identifier").notNull(),
     value: text("value").notNull(),
-    expiresAt: integer("expires_at", { mode: "timestamp_ms" })
-      .notNull()
-      .$type<ValidDate>(),
+    expiresAt: createTimestamp("expires_at").notNull(),
     ...timestamps,
   },
   (table) => [index("verifications_identifier_idx").on(table.identifier)],
