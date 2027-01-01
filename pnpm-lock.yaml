@@ -579,6 +579,9 @@ importers:
       react-error-boundary:
         specifier: 'catalog:'
         version: 6.1.7(@types/react@19.3.4)(react@19.3.1)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@little-nebulae/typescript-config':
         specifier: workspace:*

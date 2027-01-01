@@ -20,7 +20,8 @@
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-error-boundary": "catalog:"
+    "react-error-boundary": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@little-nebulae/typescript-config": "workspace:*",
