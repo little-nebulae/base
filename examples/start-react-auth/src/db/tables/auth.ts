@@ -36,6 +36,8 @@ export const sessionTable = sqliteTable(
   },
   (table) => [index("sessions_user_id_idx").on(table.userId)],
 );
+export type InsertedSession = typeof sessionTable.$inferInsert;
+export type SelectedSession = typeof sessionTable.$inferSelect;
 
 export const accountTable = sqliteTable(
   "accounts",
