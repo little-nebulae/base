@@ -25,6 +25,7 @@ catalog:
   "@types/react-dom": 19.3.0
   "@vitejs/plugin-react": 6.4.0
   arktype: 3.0.11
+  better-auth: 1.7.32
   bingo: 0.18.2
   class-variance-authority: 0.7.1
   cn: 0.5.2
