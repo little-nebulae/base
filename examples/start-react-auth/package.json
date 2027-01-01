@@ -3,7 +3,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "ui:add": "shadcn add"
+    "ui:add": "shadcn add",
+    "db:check": "drizzle-kit check",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
