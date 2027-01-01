@@ -1,5 +1,6 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { betterAuth } from "better-auth/minimal";
+import { haveIBeenPwned } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 
 import { APP_NAME } from "@/config/constants";
@@ -47,5 +48,5 @@ export const authServer = betterAuth({
     },
   },
   // Make sure to keep the tanstackStartCookies plugin at the end of the array.
-  plugins: [tanstackStartCookies()],
+  plugins: [haveIBeenPwned(), tanstackStartCookies()],
 });
