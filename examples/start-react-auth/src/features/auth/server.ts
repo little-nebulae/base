@@ -36,7 +36,7 @@ export const authServer = betterAuth({
     database: {
       generateId: false,
       joins: true,
-      validateSchema: import.meta.env.DEV,
+      validateSchema: env.NODE_ENV === "development",
     },
     cookiePrefix: COOKIE_PREFIX,
     cookies: {
