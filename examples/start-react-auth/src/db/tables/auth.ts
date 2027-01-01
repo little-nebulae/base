@@ -71,3 +71,5 @@ export const verificationTable = sqliteTable(
   },
   (table) => [index("verifications_identifier_idx").on(table.identifier)],
 );
+export type InsertedVerification = typeof verificationTable.$inferInsert;
+export type SelectedVerification = typeof verificationTable.$inferSelect;
