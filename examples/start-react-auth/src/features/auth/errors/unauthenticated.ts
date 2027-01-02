@@ -55,7 +55,7 @@ export class UnauthenticatedError extends BaseError<
     this.name = "UnauthenticatedError";
   }
 
-  getPayload(): UnauthenticatedErrorPayload {
+  createPayload(): UnauthenticatedErrorPayload {
     return {
       code: this.code,
       message: "Unauthenticated request. Please sign in to continue.",
