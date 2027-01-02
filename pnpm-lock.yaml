@@ -561,6 +561,9 @@ importers:
       '@little-nebulae/drizzle-sqlite':
         specifier: workspace:*
         version: link:../../libs-drizzle/sqlite
+      '@little-nebulae/error':
+        specifier: workspace:*
+        version: link:../../libs/error
       '@little-nebulae/uuid':
         specifier: workspace:*
         version: link:../../libs/uuid
