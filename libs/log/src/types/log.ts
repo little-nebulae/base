@@ -3,7 +3,7 @@ import type { Uuid } from "@little-nebulae/uuid";
 import type { Tagged, ValueOf } from "type-fest";
 
 import type { LOG_LEVEL_ENUM } from "@/constants";
-import type { AnyOperationStatus, OperationDetails } from "@/types/operation";
+import type { OperationDetails } from "@/types/operation";
 
 export type LogId = Tagged<Uuid<"7">, "LogId">;
 
@@ -20,5 +20,5 @@ export type LogDetails = {
   id: LogId;
   level: LogLevel;
   context: LogContext;
-  operations: OperationDetails<AnyOperationStatus>[];
+  operations: OperationDetails[];
 };

@@ -6,7 +6,9 @@ export type OperationId = Tagged<Uuid<"7">, "OperationId">;
 
 export type AnyOperationStatus = "succeeded" | "failed";
 
-export type OperationDetails<TStatus extends AnyOperationStatus> = {
+export type OperationDetails<
+  TStatus extends AnyOperationStatus = AnyOperationStatus,
+> = {
   id: OperationId;
   name: string;
   source: string;
@@ -18,5 +20,5 @@ export type OperationDetails<TStatus extends AnyOperationStatus> = {
     end: number;
     duration: number;
   };
-  children: OperationDetails<AnyOperationStatus>[];
+  children: OperationDetails[];
 };
