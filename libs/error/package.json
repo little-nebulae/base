@@ -24,6 +24,10 @@
     "@little-nebulae/typescript-config": "workspace:*",
     "publint": "catalog:",
     "tsdown": "catalog:",
+    "type-fest": "catalog:",
     "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "type-fest": "catalog:"
   }
 }
