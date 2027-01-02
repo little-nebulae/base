@@ -6,10 +6,7 @@ import { BaseError } from "@/kinds/base";
 export const UNEXPECTED_ERROR_CODE = "UNEXPECTED_ERROR";
 export type UnexpectedErrorCode = typeof UNEXPECTED_ERROR_CODE;
 
-export type UnauthenticatedErrorPayload = BaseErrorCore<
-  UnexpectedErrorCode,
-  null
->;
+export type UnexpectedErrorPayload = BaseErrorCore<UnexpectedErrorCode, null>;
 
 export class UnexpectedError<
   TCause = unknown,
@@ -32,7 +29,7 @@ export class UnexpectedError<
 
   getPayload({
     message = DEFAULT_ERROR_MESSAGE,
-  }: { message?: string } = {}): UnauthenticatedErrorPayload {
+  }: { message?: string } = {}): UnexpectedErrorPayload {
     return {
       code: this.code,
       message,
