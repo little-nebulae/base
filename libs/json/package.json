@@ -18,9 +18,6 @@
   "scripts": {
     "build": "tsdown"
   },
-  "dependencies": {
-    "seroval": "1.9.13"
-  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/error": "workspace:*",
@@ -29,6 +26,7 @@
     "@little-nebulae/typescript-config": "workspace:*",
     "@little-nebulae/vitest-config": "workspace:*",
     "publint": "catalog:",
+    "seroval": "catalog:",
     "tsdown": "catalog:",
     "type-fest": "catalog:",
     "typescript": "catalog:",
@@ -37,6 +35,7 @@
   "peerDependencies": {
     "@little-nebulae/error": "workspace:*",
     "@little-nebulae/result": "workspace:*",
+    "seroval": "catalog:",
     "type-fest": "catalog:"
   }
 }

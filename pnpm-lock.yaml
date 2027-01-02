@@ -267,6 +267,9 @@ catalogs:
     react-error-boundary:
       specifier: 6.1.7
       version: 6.1.7
+    seroval:
+      specifier: 1.9.13
+      version: 1.9.13
     shadcn:
       specifier: 4.24.1
       version: 4.24.1
@@ -849,10 +852,6 @@ importers:
         version: 7.1.2
 
   libs/json:
-    dependencies:
-      seroval:
-        specifier: 1.9.13
-        version: 1.9.13
     devDependencies:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
@@ -875,6 +874,9 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
+      seroval:
+        specifier: 'catalog:'
+        version: 1.9.13
       tsdown:
         specifier: 'catalog:'
         version: 0.23.13(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
