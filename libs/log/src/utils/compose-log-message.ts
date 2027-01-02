@@ -3,6 +3,7 @@ import type { LogContext, LogLevel } from "@/types/log";
 interface ComposeLogMessageParams extends LogContext {
   level: LogLevel;
 }
+
 export function composeLogMessage({
   level,
   who,
