@@ -1,10 +1,12 @@
 import type { Result } from "@little-nebulae/result";
 import type { Ban } from "@little-nebulae/types";
-import type { SerovalJSON, ToJSONOptions } from "seroval";
+import type { ToJSONOptions } from "seroval";
 
 import { composeErrorMessage, UnexpectedError } from "@little-nebulae/error";
 import { createFailure, createSuccess } from "@little-nebulae/result";
 import { toJSON } from "seroval";
+
+import type { SerovalJsonOf } from "@/types";
 
 interface JsonSerializeParams<T> extends ToJSONOptions {
   source: T &
@@ -14,10 +16,11 @@ interface JsonSerializeParams<T> extends ToJSONOptions {
 export function jsonSerialize<T>({
   source,
   ...options
-}: JsonSerializeParams<T>): Result<SerovalJSON, UnexpectedError> {
+}: JsonSerializeParams<T>): Result<SerovalJsonOf<T>, UnexpectedError> {
   try {
     const json = toJSON(source, options);
-    return createSuccess(json);
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return createSuccess(json as SerovalJsonOf<T>);
   } catch (error) {
     return createFailure(
       new UnexpectedError({

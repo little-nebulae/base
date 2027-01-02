@@ -1,9 +1,11 @@
 import type { AsyncResult } from "@little-nebulae/result";
-import type { SerovalJSON, ToJSONAsyncOptions } from "seroval";
+import type { ToJSONAsyncOptions } from "seroval";
 
 import { composeErrorMessage, UnexpectedError } from "@little-nebulae/error";
 import { createFailure, createSuccess } from "@little-nebulae/result";
 import { toJSONAsync } from "seroval";
+
+import type { SerovalJsonOf } from "@/types";
 
 interface JsonSerializeAsyncParams<T> extends ToJSONAsyncOptions {
   source: T;
@@ -12,10 +14,14 @@ interface JsonSerializeAsyncParams<T> extends ToJSONAsyncOptions {
 export async function jsonSerializeAsync<T>({
   source,
   ...options
-}: JsonSerializeAsyncParams<T>): AsyncResult<SerovalJSON, UnexpectedError> {
+}: JsonSerializeAsyncParams<T>): AsyncResult<
+  SerovalJsonOf<T>,
+  UnexpectedError
+> {
   try {
     const json = await toJSONAsync(source, options);
-    return createSuccess(json);
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return createSuccess(json as SerovalJsonOf<T>);
   } catch (error) {
     return createFailure(
       new UnexpectedError({
