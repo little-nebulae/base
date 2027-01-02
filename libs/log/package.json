@@ -24,6 +24,7 @@
     "@little-nebulae/result": "workspace:*",
     "@little-nebulae/tsdown-config": "workspace:*",
     "@little-nebulae/typescript-config": "workspace:*",
+    "@little-nebulae/uuid": "workspace:*",
     "@types/node": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
@@ -33,6 +34,7 @@
   "peerDependencies": {
     "@little-nebulae/error": "workspace:*",
     "@little-nebulae/result": "workspace:*",
+    "@little-nebulae/uuid": "workspace:*",
     "type-fest": "catalog:"
   }
 }
