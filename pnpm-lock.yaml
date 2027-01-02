@@ -564,6 +564,9 @@ importers:
       '@little-nebulae/error':
         specifier: workspace:*
         version: link:../../libs/error
+      '@little-nebulae/result':
+        specifier: workspace:*
+        version: link:../../libs/result
       '@little-nebulae/uuid':
         specifier: workspace:*
         version: link:../../libs/uuid
