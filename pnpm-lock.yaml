@@ -849,6 +849,10 @@ importers:
         version: 7.1.2
 
   libs/json:
+    dependencies:
+      seroval:
+        specifier: 1.9.13
+        version: 1.9.13
     devDependencies:
       '@arethetypeswrong/core':
         specifier: 'catalog:'

@@ -18,6 +18,9 @@
   "scripts": {
     "build": "tsdown"
   },
+  "dependencies": {
+    "seroval": "1.9.13"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/error": "workspace:*",
