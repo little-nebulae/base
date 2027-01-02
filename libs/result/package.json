@@ -26,10 +26,12 @@
     "@little-nebulae/vitest-config": "workspace:*",
     "publint": "catalog:",
     "tsdown": "catalog:",
+    "type-fest": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@little-nebulae/error": "workspace:*"
+    "@little-nebulae/error": "workspace:*",
+    "type-fest": "catalog:"
   }
 }
