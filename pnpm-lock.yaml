@@ -889,6 +889,9 @@ importers:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
         version: 0.18.5
+      '@little-nebulae/date':
+        specifier: workspace:*
+        version: link:../date
       '@little-nebulae/error':
         specifier: workspace:*
         version: link:../error

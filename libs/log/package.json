@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
+    "@little-nebulae/date": "workspace:*",
     "@little-nebulae/error": "workspace:*",
     "@little-nebulae/result": "workspace:*",
     "@little-nebulae/tsdown-config": "workspace:*",
@@ -32,6 +33,7 @@
     "typescript": "catalog:"
   },
   "peerDependencies": {
+    "@little-nebulae/date": "workspace:*",
     "@little-nebulae/error": "workspace:*",
     "@little-nebulae/result": "workspace:*",
     "@little-nebulae/uuid": "workspace:*",
