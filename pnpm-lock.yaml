@@ -865,6 +865,9 @@ importers:
       '@little-nebulae/tsdown-config':
         specifier: workspace:*
         version: link:../../configs/tsdown
+      '@little-nebulae/types':
+        specifier: workspace:*
+        version: link:../types
       '@little-nebulae/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript
