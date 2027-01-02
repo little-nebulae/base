@@ -901,6 +901,9 @@ importers:
       '@little-nebulae/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
       publint:
         specifier: 'catalog:'
         version: 0.3.25

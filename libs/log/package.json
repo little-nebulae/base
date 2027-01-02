@@ -24,6 +24,7 @@
     "@little-nebulae/result": "workspace:*",
     "@little-nebulae/tsdown-config": "workspace:*",
     "@little-nebulae/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "type-fest": "catalog:",
