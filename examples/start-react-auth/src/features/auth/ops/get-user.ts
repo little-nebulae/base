@@ -21,7 +21,7 @@ export const getUser = createServerFn().handler(
     });
 
     if (!getSessionDataResult.success) {
-      return createFailure(getSessionDataResult.error.getPayload());
+      return createFailure(getSessionDataResult.error.createPayload());
     }
 
     return createSuccess(serializeUser(getSessionDataResult.data.user));
