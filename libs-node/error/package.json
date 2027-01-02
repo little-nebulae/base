@@ -27,11 +27,13 @@
     "@types/node": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
+    "type-fest": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {
     "@little-nebulae/error": "workspace:*",
-    "@types/node": "^26.0.0"
+    "@types/node": "^26.0.0",
+    "type-fest": "catalog:"
   }
 }
