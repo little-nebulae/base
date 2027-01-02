@@ -1,3 +1,4 @@
+import { UnexpectedError } from "@little-nebulae/error";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
 import { getUser } from "@/features/auth/ops/get-user";
@@ -7,16 +8,21 @@ export const Route = createFileRoute("/_authenticated")({
     const getUserResult = await getUser();
 
     if (getUserResult.success) {
-      return getUserResult;
+      return { user: getUserResult.data };
     }
 
-    if (getUserResult.error.code === "UNAUTHENTICATED_ERROR") {
+    const getUserError = getUserResult.error;
+    if (getUserError.code === "UNAUTHENTICATED_ERROR") {
       throw redirect({
         to: "/sign-in",
         search: { redirect: location.pathname },
       });
     }
-    return getUserResult;
+    throw new UnexpectedError({
+      message: getUserError.message,
+      cause: getUserError,
+      meta: getUserError.meta,
+    });
   },
   component: AuthenticatedLayout,
 });
