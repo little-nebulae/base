@@ -10,17 +10,7 @@ export const getUser = createServerFn().handler(async () => {
   });
 
   if (!getSessionDataResult.success) {
-    const getSessionDataError = getSessionDataResult.error;
-
-    if (getSessionDataError.code === "UNAUTHENTICATED_ERROR") {
-      return createFailure(getSessionDataError.getPayload());
-    }
-
-    return createFailure({
-      code: getSessionDataError.code,
-      message: "Something went wrong. Please try again next time.",
-      meta: null,
-    });
+    return createFailure(getSessionDataResult.error.getPayload());
   }
 
   const { user } = getSessionDataResult.data;
