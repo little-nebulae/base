@@ -1,5 +1,3 @@
-import type { JsonObject } from "type-fest";
-
 import type { BaseErrorCore, BaseErrorMeta } from "@/kinds/base";
 
 import { DEFAULT_ERROR_MESSAGE } from "@/constants";
@@ -7,6 +5,11 @@ import { BaseError } from "@/kinds/base";
 
 export const UNEXPECTED_ERROR_CODE = "UNEXPECTED_ERROR";
 export type UnexpectedErrorCode = typeof UNEXPECTED_ERROR_CODE;
+
+export type UnauthenticatedErrorPayload = BaseErrorCore<
+  UnexpectedErrorCode,
+  null
+>;
 
 export class UnexpectedError<
   TCause = unknown,
@@ -27,17 +30,13 @@ export class UnexpectedError<
     this.name = "UnexpectedError";
   }
 
-  getPayload<TMetaPayload extends JsonObject | null>({
-    message,
-    meta,
-  }: {
-    message?: string;
-    meta: TMetaPayload;
-  }): BaseErrorCore<UnexpectedErrorCode, TMetaPayload> {
+  getPayload({
+    message = DEFAULT_ERROR_MESSAGE,
+  }: { message?: string } = {}): UnauthenticatedErrorPayload {
     return {
       code: this.code,
-      message: message ?? DEFAULT_ERROR_MESSAGE,
-      meta,
+      message,
+      meta: null,
     };
   }
 }
