@@ -28,6 +28,7 @@
     "@little-nebulae/uuid": "workspace:*",
     "@types/node": "catalog:",
     "publint": "catalog:",
+    "seroval": "catalog:",
     "tsdown": "catalog:",
     "type-fest": "catalog:",
     "typescript": "catalog:"
@@ -37,6 +38,7 @@
     "@little-nebulae/error": "workspace:*",
     "@little-nebulae/result": "workspace:*",
     "@little-nebulae/uuid": "workspace:*",
+    "seroval": "catalog:",
     "type-fest": "catalog:"
   }
 }
