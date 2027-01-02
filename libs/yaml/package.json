@@ -29,10 +29,12 @@
     "@little-nebulae/typescript-config": "workspace:*",
     "publint": "catalog:",
     "tsdown": "catalog:",
+    "type-fest": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
     "@little-nebulae/error": "workspace:*",
-    "@little-nebulae/result": "workspace:*"
+    "@little-nebulae/result": "workspace:*",
+    "type-fest": "catalog:"
   }
 }
