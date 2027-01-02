@@ -4,11 +4,13 @@ import type { JsonValue, Tagged } from "type-fest";
 
 export type OperationId = Tagged<Uuid<"7">, "OperationId">;
 
-export type OperationDetails = {
+export type AnyOperationStatus = "succeeded" | "failed";
+
+export type OperationDetails<TStatus extends AnyOperationStatus> = {
   id: OperationId;
   name: string;
   source: string;
-  status: "succeeded" | "failed";
+  status: TStatus;
   input: JsonValue | SerovalJSON;
   output: JsonValue | SerovalJSON;
   perf: {
@@ -16,5 +18,5 @@ export type OperationDetails = {
     end: number;
     duration: number;
   };
-  children: OperationDetails[];
+  children: OperationDetails<AnyOperationStatus>[];
 };
