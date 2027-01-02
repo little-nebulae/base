@@ -4,3 +4,4 @@ export * from "@/parse";
 export * from "@/stringify/losslessly";
 
 export * from "@/serialize";
+export * from "@/serialize/async";
