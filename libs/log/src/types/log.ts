@@ -8,9 +8,9 @@ export type LogId = Tagged<Uuid<"7">, "LogId">;
 
 export type LogLevel = ValueOf<typeof LOG_LEVEL_ENUM>;
 
-export interface LogContext {
+export type LogContext = {
   who: string;
   didWhat: string;
   inWhere?: string;
   atWhen: DateTimeString;
-}
+};
