@@ -1,3 +1,5 @@
+import type { BaseErrorCore } from "@little-nebulae/error";
+
 import { BaseError, composeErrorMessage } from "@little-nebulae/error";
 import { REDACTED_INPUT } from "@little-nebulae/result";
 
@@ -9,6 +11,11 @@ export const UNAUTHENTICATED_ERROR_CODE = "UNAUTHENTICATED_ERROR";
 export type UnauthenticatedErrorCode = typeof UNAUTHENTICATED_ERROR_CODE;
 
 type UnauthenticatedErrorMeta = { [SESSION_TOKEN_COOKIE]: string | undefined };
+
+export type UnauthenticatedErrorPayload = BaseErrorCore<
+  UnauthenticatedErrorCode,
+  null
+>;
 
 export class UnauthenticatedError extends BaseError<
   UnauthenticatedErrorCode,
@@ -46,5 +53,13 @@ export class UnauthenticatedError extends BaseError<
             },
     });
     this.name = "UnauthenticatedError";
+  }
+
+  getPayload(): UnauthenticatedErrorPayload {
+    return {
+      code: this.code,
+      message: "Unauthenticated request. Please sign in to continue.",
+      meta: null,
+    };
   }
 }
