@@ -34,6 +34,6 @@
   "peerDependencies": {
     "@little-nebulae/error": "workspace:*",
     "@little-nebulae/result": "workspace:*",
-    "type-fest": "^6.0.0"
+    "type-fest": "catalog:"
   }
 }
