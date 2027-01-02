@@ -17,6 +17,7 @@
     "@little-nebulae/date": "workspace:*",
     "@little-nebulae/drizzle-sqlite": "workspace:*",
     "@little-nebulae/error": "workspace:*",
+    "@little-nebulae/http": "workspace:*",
     "@little-nebulae/result": "workspace:*",
     "@little-nebulae/uuid": "workspace:*",
     "@tanstack/react-router": "catalog:",
