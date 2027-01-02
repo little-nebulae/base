@@ -27,7 +27,7 @@ export class UnexpectedError<
     this.name = "UnexpectedError";
   }
 
-  getPayload({
+  createPayload({
     message = DEFAULT_ERROR_MESSAGE,
   }: { message?: string } = {}): UnexpectedErrorPayload {
     return {
