@@ -14,7 +14,6 @@ import {
 } from "@/db/tables/auth";
 import {
   COOKIE_PREFIX,
-  SESSION_DATA_COOKIE_SUFFIX,
   SESSION_TOKEN_COOKIE_SUFFIX,
 } from "@/features/auth/constants";
 
@@ -42,9 +41,6 @@ export const authServer = betterAuth({
     cookies: {
       session_token: {
         name: SESSION_TOKEN_COOKIE_SUFFIX,
-      },
-      session_data: {
-        name: SESSION_DATA_COOKIE_SUFFIX,
       },
     },
   },
