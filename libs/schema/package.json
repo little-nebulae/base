@@ -33,12 +33,14 @@
     "arktype": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
+    "type-fest": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "zod": "catalog:"
   },
   "peerDependencies": {
     "@little-nebulae/error": "workspace:*",
-    "@little-nebulae/result": "workspace:*"
+    "@little-nebulae/result": "workspace:*",
+    "type-fest": "catalog:"
   }
 }
